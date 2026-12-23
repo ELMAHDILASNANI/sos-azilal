@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#e9e8df" />
-    <meta name="description" content="إلا تعطل ليك الموطور ولا الطوموبيل ف أزيلال والنواحي، الميكانيكي كيوصل لعندك." />
-    <title>SOS أزيلال — الميكانيكي حتى لعندك</title>
+    <meta name="description" content="تطبيق عونة الطريق لطرقات إقليم أزيلال، بين أزيلال وبين الويدان وأوزود." />
+    <title>عونة الطريق — أزيلال</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,81 +13,135 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="SOS أزيلال — البداية"><span class="brand-mark">SOS</span><span class="brand-name">أزيلال</span></a>
+      <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال">
+        <span class="brand-mark">SOS</span>
+        <span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span>
+      </a>
       <nav aria-label="القائمة الرئيسية">
-        <a href="#services">الخدمات</a><a href="#how">كيفاش خدامين</a><a href="#contact">تاصل بينا</a>
+        <a href="#how">كيفاش كيخدم</a>
+        <a href="#features">المميزات</a>
+        <a href="#download">التحميل</a>
+        <span lang="tzm" class="nav-cta">ⵜⴰⵎⴰⵣⵉⵖⵜ</span>
       </nav>
-      <a class="nav-cta glass-float" href="#request">طلب المساعدة <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta glass-float" href="#download">حمل التطبيق</a>
       <details class="mobile-nav">
         <summary aria-label="حل القائمة"><span></span><span></span><span></span></summary>
-        <nav aria-label="قائمة الهاتف"><a href="#services">الخدمات</a><a href="#how">كيفاش خدامين</a><a href="#contact">تاصل بينا</a></nav>
+        <nav aria-label="قائمة الهاتف">
+          <a href="#how">كيفاش كيخدم</a>
+          <a href="#features">المميزات</a>
+          <a href="#download">التحميل</a>
+          <span lang="tzm">ⵜⴰⵎⴰⵣⵉⵖⵜ</span>
+        </nav>
       </details>
     </header>
 
     <main id="home">
-      <section class="hero">
+      <section class="hero" id="hero">
         <div class="hero-art" aria-hidden="true">
           <img class="landscape-image" src="./assets/azilal-landscape.svg" alt="" fetchpriority="high" />
           <span class="hero-depth-word">أزيلال</span>
           <img class="ridge-image" src="./assets/azilal-ridge.svg" alt="" />
         </div>
         <div class="hero-panel glass-primary">
-          <p class="eyebrow"><span class="pulse"></span> ميكانيكي ديال المنطقة <span class="eyebrow-divider">·</span> أزيلال والنواحي</p>
-          <h1>إلا حبساتك<br />الطريق، <span>حنا معاك.</span></h1>
-          <p class="hero-lead">الميكانيكي كيوصل ليك فين ما كنتي، فالجبل ولا فالطريق. شرح لينا العطل، نتافقو على الثمن، ومن بعد نبداو الخدمة.</p>
-          <a class="primary-link" href="#request">طلب المساعدة دابا <span aria-hidden="true">←</span></a>
-          <p class="service-area" id="service-area">خدامين ف أزيلال والنواحي · الخدمة حسب التوفر</p>
+          <p class="eyebrow">الأربعاء 23 دجنبر • جبال أزيلال</p>
+          <a class="eyebrow" href="./request.html"><span class="pulse"></span>SOS READY</a>
+          <h1>طاحت بيك البيكالا فجبال أزيلال؟<br /><span>عونة الطريق كيجي لعندك</span></h1>
+          <p class="hero-lead">تطبيق خفيف وسريع لطرقات إقليم أزيلال. ضغطة وحدة على SOS كتصيفط موقعك GPS للسيكليس وتبدا التتبع المباشر حتى يتصلح العطب.</p>
+          <a class="primary-link" href="#download" aria-disabled="true" data-download-url="">تحميل لأندرويد (Android)</a>
+          <a class="nav-cta glass-float" href="#download" aria-disabled="true" data-download-url="">نسخة آيفون (iOS)</a>
+          <p class="service-area">أزيلال • بين الويدان • أوزود</p>
         </div>
-        <div class="hero-caption glass-float"><span class="caption-mark"></span><span>من قلب الأطلس<br /><small>أزيلال والنواحي</small></span></div>
-        <a class="scroll-hint" href="#services">هبط باش تعرف كثر <span>↓</span></a>
+        <div class="hero-caption glass-float"><span class="caption-mark"></span><span>31.96°N</span></div>
+        <a class="scroll-hint" href="#route">مسار التدخل المباشر <span>↓</span></a>
       </section>
 
-      <section class="section services" id="services">
-        <div class="section-intro"><p class="eyebrow">كنجيو حتى لعندك</p><h2>المشكل فالموطور ولا فالطوموبيل؟</h2><p>مساعدة أولية وإصلاحات على الطريق، حسب نوع العطل والإمكانيات المتوفرة.</p></div>
-        <div class="service-grid">
-          <article class="service-card glass-frost"><svg class="service-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none"><circle cx="8" cy="23" r="5" stroke="currentColor" stroke-width="1.7"/><circle cx="25" cy="23" r="5" stroke="currentColor" stroke-width="1.7"/><path d="m8 23 6-10 5 10h-8l5-7h7l2 7M12 13h-3m11-3h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>الموطور</h3><p>عطل مفاجئ، مشكل فالتشغيل ولا شي حاجة حبساتك فالطريق.</p><span class="card-arrow" aria-hidden="true">↙</span></article>
-          <article class="service-card glass-frost"><svg class="service-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="m4 20 2-7a3 3 0 0 1 3-2h13a3 3 0 0 1 3 2l2 7v5h-3v-3H7v3H4v-5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 19h18M10 15h3m6 0h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><h3>الطوموبيل</h3><p>تشخيص أولي ومساعدة فالمكان، على حساب نوع العطل.</p><span class="card-arrow" aria-hidden="true">↙</span></article>
-          <article class="service-card glass-frost"><svg class="service-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M25 13c0 7-9 15-9 15S7 20 7 13a9 9 0 1 1 18 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="13" r="3" stroke="currentColor" stroke-width="1.7"/></svg><h3>فين ما كنتي</h3><p>صيفط الموقع ديالك باش نعرفو فين نلقاو بعضياتنا.</p><span class="card-arrow" aria-hidden="true">↙</span></article>
+      <section class="section services" id="route">
+        <div class="section-intro">
+          <p class="eyebrow">31.96°N</p>
+          <h2>مسار التدخل المباشر</h2>
+          <p>رسم متحرك لمسار المساعدة بين أزيلال وبين الويدان</p>
         </div>
       </section>
 
       <section class="section how" id="how">
-        <div class="section-intro"><p class="eyebrow">بلا مفاجآت</p><h2>واضح من اللول حتى للخر.</h2></div>
+        <div class="section-intro">
+          <h2>كيفاش كيخدم التطبيق؟</h2>
+          <p>3 خطوات بساط باش تخرج من المأزق وترجع لطريقك بأمان.</p>
+        </div>
         <div class="steps">
-          <article class="step-card glass-frost"><span class="step-mark">01</span><div><h3>طلب المساعدة</h3><p>ختار شنو عندك، أكد رقمك، وشارك الموقع ديالك.</p></div></article>
-          <article class="step-card glass-frost"><span class="step-mark">02</span><div><h3>هضر مع الميكانيكي</h3><p>شرح المشكل فالشات واتافقو على الثمن قبل ما نبداو.</p></div></article>
-          <article class="step-card glass-frost"><span class="step-mark">03</span><div><h3>أنت اللي كتأكد</h3><p>منين يتافق الميكانيكي، أكد بلي موافق باش تبدا الخدمة.</p></div></article>
+          <article class="step-card glass-frost">
+            <span class="step-mark" aria-hidden="true">1</span>
+            <div><h3>1. ضغط على زر SOS</h3><p>كتأكد رقمك بسرعة ويتصيفط موقعك الدقيق أوتوماتيكيا للسيكليس.</p></div>
+          </article>
+          <article class="step-card glass-frost">
+            <span class="step-mark" aria-hidden="true">2</span>
+            <div><h3>2. شات وتأكيد مزدوج</h3><p>صيفط صور أو أوديو للعطب وتافقو بجوج على تفاصيل الإصلاح والوصول.</p></div>
+          </article>
+          <article class="step-card glass-frost">
+            <span class="step-mark" aria-hidden="true">3</span>
+            <div><h3>3. تتبع مباشر وإصلاح</h3><p>تابع السيكليس فالخريطة لحظة بلحظة حتى يوصل ويصلح ليك الدراجة.</p></div>
+          </article>
         </div>
       </section>
 
-      <section class="request-section" id="request">
-        <div class="request-copy"><p class="eyebrow"><span class="pulse"></span> طلب مباشر للميكانيكي</p><h2>باقي واقف؟<br />صيفط لينا بلاصتك.</h2><p>أكد رقمك بالتلفون وخلي الموقع يوصّل للميكانيكي. ما كيتصيفط حتى طلب حتى تأكد الكود.</p><div class="privacy-note"><span>⌖</span><p>الموقع ديالك غير باش نلقاو طريقنا لعندك، وكيبان غير ليك وللميكانيسي.</p></div></div>
-        <form class="request-card glass-frost" id="request-form">
-          <h3>طلب النجدة</h3>
-          <p class="form-intro">عمّر هاد المعلومات باش نقدروا نعاونك.</p>
-          <fieldset class="vehicle-choice">
-            <legend>شنو تعطّل؟</legend>
-            <label class="vehicle-option selected"><input type="radio" name="vehicle" value="motorcycle" checked /><span class="vehicle-symbol">🏍</span><span>موطور</span></label>
-            <label class="vehicle-option"><input type="radio" name="vehicle" value="car" /><span class="vehicle-symbol">🚘</span><span>طوموبيل</span></label>
-          </fieldset>
-          <label class="input-label" for="phone">رقم التيليفون</label>
-          <div class="phone-field"><span dir="ltr">+212</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="6 12 34 56 78" required /></div>
-          <div id="recaptcha-container"></div>
-          <button class="secondary-button" id="send-code" type="button">صيفط ليا كود التأكيد</button>
-          <div class="otp-row hidden" id="otp-row"><label class="input-label" for="otp">كود التأكيد</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" /><button class="secondary-button" id="verify-code" type="button">أكد الرقم</button></div>
-          <button class="sos-button" type="submit" disabled><span class="sos-ring">SOS</span><span><strong>صيفط طلب النجدة</strong><small>خاصك تأكد رقمك اللول</small></span><span class="sos-arrow">←</span></button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite">طلبك مازال ما تصيفطش.</p>
-          <p class="fine-print">غير للطوارئ فالطريق · أزيلال والنواحي</p>
-        </form>
+      <section class="section services" id="features">
+        <div class="section-intro">
+          <h2>علاش عونة الطريق؟</h2>
+          <p>مصمم خصيصا لطرقات أزيلال والجبال اللي فيها التغطية ضعيفة.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card glass-frost">
+            <h3>يشتغل حتى فضعف الشبكة (Offline-First)</h3>
+            <p>الرسائل والموقع كيتحفظو محليا وكيتصيفطو أوتوماتيكيا غير ترجع الإشارة.</p>
+          </article>
+          <article class="service-card glass-frost">
+            <h3>أمان وخصوصية مضمونة</h3>
+            <p>حماية من الطلبات الوهمية بـ OTP ومسح الموقع الدقيق بعد 24 ساعة من الخدمة.</p>
+          </article>
+          <article class="service-card glass-frost">
+            <h3>تأكيد مزدوج للوضوح</h3>
+            <p>كل اتفاق كيتوثق بالتوقيت من عند السيكليس والزبون بجوج قبل بداية المهمة.</p>
+          </article>
+          <article class="service-card glass-frost">
+            <h3>واجهة بالدارجة وتيفيناغ</h3>
+            <p>تقدر تبدل لغة التطبيق فأي لحظة بين الدارجة المغربية والأمازيغية (ⵜⴰⵎⴰⵣⵉⵖⵜ).</p>
+          </article>
+        </div>
       </section>
 
-      <section class="contact-section section" id="contact"><div><p class="eyebrow">بقاو على تواصل</p><h2>الطريق كتجمعنا.</h2><p>خدمة محلية ف أزيلال والنواحي. إلا ما وصلش الطلب، جرب عاود ملي ترجع الشبكة.</p></div><a class="contact-link glass-frost" href="#request">طلب المساعدة <span>↗</span></a></section>
-      <section class="legal section"><details><summary>الخصوصية والشروط</summary><div class="legal-copy"><h3>الخصوصية</h3><p>كنستعملو رقمك والموقع غير باش نجاوبو على طلب المساعدة. المعلومات والمحادثة كيبقاو مرتبطين بطلبك، وما كيشوفهم غير الحساب ديالك والميكانيكي المسؤول. ما تصيفطش معلومات حساسة فالشات.</p><h3>شروط الخدمة</h3><p>الخدمة متوفرة ف أزيلال والنواحي وعلى حساب التغطية والتوفر. الثمن كيتافق عليه قبل بداية الخدمة. إلا ما كانش اتفاق، ما كيبداش الإصلاح. الخدمة كتسالي غير ملي الميكانيكي يأكد الوصول ونهاية الخدمة.</p><p>إلا كان الخطر مباشر، بعد على الطريق وعيط لخدمات الطوارئ المحلية.</p></div></details></section>
+      <section class="contact-section section" id="download">
+        <div>
+          <h2>خلي عونة الطريق ديما فتيليفونك</h2>
+          <p>حمل تطبيق الزبون مجانا وكون هاني فأي خرجة بالدراجة، سواء فمركز أزيلال أو فالجبال والطرقات البعيدة.</p>
+        </div>
+        <div>
+          <a class="primary-link" href="#download" aria-disabled="true" data-download-url="">تحميل التطبيق (Android)</a>
+          <a class="contact-link glass-frost" href="#download" aria-disabled="true" data-download-url="">تحميل لآيفون (iOS)</a>
+        </div>
+      </section>
     </main>
 
-    <footer><a class="brand" href="#home"><span class="brand-mark">SOS</span><span class="brand-name">أزيلال</span></a><p>ميكانيكي متنقل ديال أزيلال والنواحي.</p><a href="#request">طلب المساعدة <span>↗</span></a></footer>
-    <dialog id="request-dialog" class="dialog glass-frost" aria-label="تفاصيل طلب النجدة"><button class="dialog-close" aria-label="سد">×</button><div id="dialog-content"></div></dialog>
-    <script type="module" src="./app.js"></script>
+    <footer>
+      <a class="brand" href="#hero" aria-label="عونة الطريق أزيلال">
+        <span class="brand-mark">SOS</span>
+        <span class="brand-name">عونة الطريق — أزيلال</span>
+      </a>
+      <p>عونة الطريق أزيلال © 2026 — خدمة مساعدة الدراجات بالأطلس الكبير</p>
+      <a href="#hero">من نحن</a>
+      <a href="./request.html#privacy">سياسة الخصوصية</a>
+      <a href="./request.html#terms">شروط الاستخدام</a>
+    </footer>
+    <script>
+      document.querySelectorAll("[data-download-url]").forEach((link) => {
+        const url = link.dataset.downloadUrl;
+        if (url) {
+          link.href = url;
+          link.removeAttribute("aria-disabled");
+        } else {
+          link.addEventListener("click", (event) => event.preventDefault());
+        }
+      });
+    </script>
     <script src="./glass.js" defer></script>
   </body>
 </html>
