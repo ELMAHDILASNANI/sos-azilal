@@ -20,7 +20,8 @@ let recaptcha = null;
 
 function message(text, isError = false) {
   status.textContent = text;
-  status.style.color = isError ? "#ffb19a" : "";
+  status.dataset.kind = isError ? "error" :
+    (/^(كن|مازال)/.test(text) ? "loading" : (/تأكد|وصل|تصيفط للميكانيكي/.test(text) ? "success" : "info"));
 }
 if (!firebaseConfigured) {
   $("#service-area").textContent = "نسخة معاينة فقط — ماشي خدمة طوارئ، والطلبات ما كتتوصلش.";
@@ -121,13 +122,14 @@ const statusNames = {
 };
 function openRequest(id) {
   activeRequestId = id;
-  showDialog(`<button class="dialog-close" aria-label="سد">×</button><div class="status-line"><span class="status-dot"></span><span id="request-status">كنجيبو معلومات الطلب...</span></div><div class="request-meta" id="request-meta"></div><div class="chat-log" id="chat-log" aria-live="polite"></div><form class="chat-form" id="chat-form"><input id="chat-input" maxlength="1200" autocomplete="off" placeholder="كتب للميكانيكي..." aria-label="رسالة للميكانيكي" /><button type="submit">صيفط</button></form><div id="deal-action"></div>`);
+  showDialog(`<button class="dialog-close" aria-label="سد">×</button><div class="status-line" id="request-status-line" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span id="request-status">كنجيبو معلومات الطلب...</span></div><div class="request-meta" id="request-meta"></div><div class="chat-log" id="chat-log" aria-live="polite"></div><form class="chat-form" id="chat-form"><input id="chat-input" maxlength="1200" autocomplete="off" placeholder="كتب للميكانيكي..." aria-label="رسالة للميكانيكي" /><button type="submit">صيفط</button></form><div id="deal-action"></div>`);
   dialog.querySelector(".dialog-close").addEventListener("click", closeDialog);
   if (stopMessages) stopMessages();
   if (stopRequest) stopRequest();
   stopRequest = onSnapshot(doc(db, "requests", id), { includeMetadataChanges: true }, (snap) => {
     if (!snap.exists() || snap.data().customerUid !== auth.currentUser?.uid) { showDialog("<h3>ما لقيناش الطلب</h3><p>تأكد بلي داخل بنفس رقم التيليفون اللي صيفطتي منو الطلب.</p>"); return; }
     const request = snap.data();
+    $("#request-status-line").dataset.status = request.status;
     $("#request-status").textContent = snap.metadata.hasPendingWrites
       ? "الطلب باقي كيتسنى الشبكة — مازال ما وصلش للميكانيكي"
       : (statusNames[request.status] || "الطلب ديالك");
@@ -147,7 +149,7 @@ function openRequest(id) {
     log.innerHTML = snap.docs.map((messageDoc) => {
       const item = messageDoc.data();
       const mine = item.senderUid === auth.currentUser?.uid;
-      return `<div class="chat-message${mine ? " mine" : ""}">${escapeHtml(item.text)}<small>${mine ? "نتا" : "الميكانيكي"}</small></div>`;
+      return `<div class="chat-message${mine ? " mine" : ""}">${escapeHtml(item.text)}<small>${mine ? "نتا" : "الميكانيكي"}${item.createdAt?.toDate ? ` · ${escapeHtml(item.createdAt.toDate().toLocaleTimeString("ar-MA", { hour: "2-digit", minute: "2-digit" }))}` : ""}</small></div>`;
     }).join("");
     log.scrollTop = log.scrollHeight;
   }, (error) => message(error.message, true));
