@@ -73,8 +73,8 @@ function compile(gl, type, source) {
 
 function renderGlass() {
   if (!glassCards.length) return;
-  const image = new Image();
-  image.src = "./assets/azilal-landscape.svg";
+  const image = document.querySelector(".landscape-image");
+  if (!image) return;
   image.decode().then(() => {
     const renderer = document.createElement("canvas");
     const gl = renderer.getContext("webgl", {
@@ -179,6 +179,11 @@ function renderGlass() {
       cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(redraw);
     };
+    image.addEventListener("load", () => {
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      scheduleRedraw();
+    });
     redraw();
     window.addEventListener("resize", scheduleRedraw, { passive: true });
     const observer = new ResizeObserver(scheduleRedraw);

@@ -102,6 +102,7 @@ button { color: inherit; }
   object-position: 50% 55%;
 }
 .landscape-image { filter: saturate(.84) contrast(.99); }
+.hero-art-responsive .landscape-image { object-position: center center; }
 .ridge-image { z-index: 2; pointer-events: none; }
 .hero-art::after {
   position: absolute;

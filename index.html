@@ -37,10 +37,19 @@
 
     <main id="home">
       <section class="hero" id="hero">
-        <div class="hero-art" aria-hidden="true">
-          <img class="landscape-image" src="./assets/azilal-landscape.svg" alt="" fetchpriority="high" />
-          <span class="hero-depth-word">أزيلال</span>
-          <img class="ridge-image" src="./assets/azilal-ridge.svg" alt="" />
+        <div class="hero-art hero-art-responsive" aria-hidden="true">
+          <picture>
+            <source
+              media="(max-width: 767px) and (orientation: portrait), (max-aspect-ratio: 4/5)"
+              srcset="./assets/azilal-mobile.png"
+            />
+            <img
+              class="landscape-image"
+              src="./assets/azilal-desktop.png"
+              alt=""
+              fetchpriority="high"
+            />
+          </picture>
         </div>
         <div class="hero-panel glass-primary">
           <p class="eyebrow">الأربعاء 23 دجنبر • جبال أزيلال</p>
