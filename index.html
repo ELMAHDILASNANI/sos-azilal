@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ary" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#081423" />
+    <meta name="description" content="مساعدة ميكانيكية متنقلة ف أزيلال والنواحي." />
+    <title>SOS أزيلال — الميكانيكي حتى لعندك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="SOS أزيلال — البداية"><span class="brand-mark">SOS</span><span>أزيلال</span></a>
+      <nav aria-label="القائمة الرئيسية">
+        <a href="#services">الخدمات</a><a href="#how">كيفاش خدامين</a><a href="#contact">تاصل بينا</a>
+      </nav>
+      <a class="nav-cta" href="#request">طلب المساعدة <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <div class="sky-glow"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+          <div class="road"></div><div class="road-line"></div>
+          <div class="bike"><span class="wheel wheel-a"></span><span class="wheel wheel-b"></span><span class="beam"></span><span class="bike-body"></span></div>
+          <span class="hero-word">أزيلال</span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span> ميكانيكي متنقل · أزيلال والنواحي</p>
+          <h1>الطريق واقفة؟<br />حنا <span>جايين لعندك.</span></h1>
+          <p class="hero-lead">الميكانيكي كيوصل ليك فين ما كنتي، فالجبل ولا فالطريق. شرح لينا العطل، نتافقو على الثمن، ومن بعد نبداو الخدمة.</p>
+          <a class="primary-link" href="#request">طلب المساعدة دابا <span>←</span></a>
+          <p class="service-area" id="service-area">خدامين ف أزيلال والنواحي · الخدمة حسب التوفر</p>
+        </div>
+        <a class="scroll-hint" href="#services">هبط باش تعرف كثر <span>↓</span></a>
+      </section>
+
+      <section class="section services" id="services">
+        <div class="section-intro"><p class="eyebrow">كنجيو حتى لعندك</p><h2>المشكل فالموطور ولا فالطوموبيل؟</h2><p>مساعدة أولية وإصلاحات على الطريق، حسب نوع العطل والإمكانيات المتوفرة.</p></div>
+        <div class="service-grid">
+          <article class="service-card glass"><span class="service-icon">↗</span><h3>الموطور</h3><p>عطل مفاجئ، مشكل فالتشغيل ولا شي حاجة حبساتك فالطريق.</p></article>
+          <article class="service-card glass"><span class="service-icon">⌁</span><h3>الطوموبيل</h3><p>تشخيص أولي ومساعدة فالمكان، على حساب نوع العطل.</p></article>
+          <article class="service-card glass"><span class="service-icon">⌖</span><h3>فين ما كنتي</h3><p>صيفط الموقع ديالك باش نعرفو فين نلقاو بعضياتنا.</p></article>
+        </div>
+      </section>
+
+      <section class="section how" id="how">
+        <div class="section-intro"><p class="eyebrow">بلا مفاجآت</p><h2>واضح من اللول حتى للخر.</h2></div>
+        <div class="steps">
+          <article><span>01</span><div><h3>طلب المساعدة</h3><p>ختار شنو عندك، أكد رقمك، وشارك الموقع ديالك.</p></div></article>
+          <article><span>02</span><div><h3>هضر مع الميكانيكي</h3><p>شرح المشكل فالشات واتافقو على الثمن قبل ما نبداو.</p></div></article>
+          <article><span>03</span><div><h3>أنت اللي كتأكد</h3><p>منين يتافق الميكانيكي، أكد بلي موافق باش تبدا الخدمة.</p></div></article>
+        </div>
+      </section>
+
+      <section class="request-section" id="request">
+        <div class="request-copy"><p class="eyebrow"><span class="pulse"></span> طلب مباشر للميكانيكي</p><h2>باقي واقف؟<br />صيفط لينا بلاصتك.</h2><p>أكد رقمك بالتلفون وخلي الموقع يوصّل للميكانيكي. ما كيتصيفط حتى طلب حتى تأكد الكود.</p><div class="privacy-note"><span>⌖</span><p>الموقع ديالك غير باش نلقاو طريقنا لعندك، وكيبان غير ليك وللميكانيسي.</p></div></div>
+        <form class="request-card glass" id="request-form">
+          <h3>طلب النجدة</h3>
+          <p class="form-intro">عمّر هاد المعلومات باش نقدروا نعاونك.</p>
+          <fieldset class="vehicle-choice">
+            <legend>شنو تعطّل؟</legend>
+            <label class="vehicle-option selected"><input type="radio" name="vehicle" value="motorcycle" checked /><span class="vehicle-symbol">🏍</span><span>موطور</span></label>
+            <label class="vehicle-option"><input type="radio" name="vehicle" value="car" /><span class="vehicle-symbol">🚘</span><span>طوموبيل</span></label>
+          </fieldset>
+          <label class="input-label" for="phone">رقم التيليفون</label>
+          <div class="phone-field"><span dir="ltr">+212</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="6 12 34 56 78" required /></div>
+          <div id="recaptcha-container"></div>
+          <button class="secondary-button" id="send-code" type="button">صيفط ليا كود التأكيد</button>
+          <div class="otp-row hidden" id="otp-row"><label class="input-label" for="otp">كود التأكيد</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" /><button class="secondary-button" id="verify-code" type="button">أكد الرقم</button></div>
+          <button class="sos-button" type="submit" disabled><span class="sos-ring">SOS</span><span><strong>صيفط طلب النجدة</strong><small>خاصك تأكد رقمك اللول</small></span><span class="sos-arrow">←</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite">طلبك مازال ما تصيفطش.</p>
+          <p class="fine-print">غير للطوارئ فالطريق · أزيلال والنواحي</p>
+        </form>
+      </section>
+
+      <section class="contact-section section" id="contact"><div><p class="eyebrow">بقاو على تواصل</p><h2>الطريق كتجمعنا.</h2><p>خدمة محلية ف أزيلال والنواحي. إلا ما وصلش الطلب، جرب عاود ملي ترجع الشبكة.</p></div><a class="contact-link" href="#request">طلب المساعدة <span>↗</span></a></section>
+      <section class="legal section"><details><summary>الخصوصية والشروط</summary><div class="legal-copy"><h3>الخصوصية</h3><p>كنستعملو رقمك والموقع غير باش نجاوبو على طلب المساعدة. المعلومات والمحادثة كيبقاو مرتبطين بطلبك، وما كيشوفهم غير الحساب ديالك والميكانيكي المسؤول. ما تصيفطش معلومات حساسة فالشات.</p><h3>شروط الخدمة</h3><p>الخدمة متوفرة ف أزيلال والنواحي وعلى حساب التغطية والتوفر. الثمن كيتافق عليه قبل بداية الخدمة. إلا ما كانش اتفاق، ما كيبداش الإصلاح. الخدمة كتسالي غير ملي الميكانيكي يأكد الوصول ونهاية الخدمة.</p><p>إلا كان الخطر مباشر، بعد على الطريق وعيط لخدمات الطوارئ المحلية.</p></div></details></section>
+    </main>
+
+    <footer><a class="brand" href="#home"><span class="brand-mark">SOS</span><span>أزيلال</span></a><p>ميكانيكي متنقل ديال أزيلال والنواحي.</p><a href="#request">طلب المساعدة <span>↗</span></a></footer>
+    <dialog id="request-dialog" class="dialog glass"><button class="dialog-close" aria-label="سد">×</button><div id="dialog-content"></div></dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
