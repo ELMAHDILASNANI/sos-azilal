@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="900" y1="0" x2="900" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#243847"/>
+      <stop offset=".48" stop-color="#62737B"/>
+      <stop offset=".76" stop-color="#B78662"/>
+      <stop offset="1" stop-color="#D49A64"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="940" y1="386" x2="940" y2="756" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E3AE7A" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#D4A174" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="road" x1="1000" y1="760" x2="1110" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55565A"/>
+      <stop offset="1" stop-color="#202B32"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="1281" y1="753" x2="1742" y2="619" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFDB9C" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#FFD99B" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0" cy="0" r="1" gradientTransform="matrix(0 90 -90 0 1268 751)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1C8"/>
+      <stop offset=".12" stop-color="#FFB263" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#FF9D4D" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grain" width="180" height="180" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="19" r="1" fill="#fff" fill-opacity=".16"/>
+      <circle cx="91" cy="48" r=".8" fill="#fff" fill-opacity=".12"/>
+      <circle cx="154" cy="125" r="1" fill="#fff" fill-opacity=".13"/>
+      <circle cx="49" cy="151" r=".7" fill="#fff" fill-opacity=".14"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1800v1120H0z"/>
+  <path fill="url(#haze)" d="M0 365h1800v440H0z"/>
+  <g fill="#F6E7D2" fill-opacity=".66">
+    <circle cx="173" cy="111" r="1.5"/><circle cx="354" cy="205" r="1.2"/>
+    <circle cx="709" cy="97" r="1.3"/><circle cx="1094" cy="180" r="1.4"/>
+    <circle cx="1441" cy="96" r="1.1"/><circle cx="1640" cy="227" r="1.6"/>
+    <circle cx="1297" cy="45" r="1"/><circle cx="889" cy="236" r="1"/>
+  </g>
+  <circle cx="1417" cy="350" r="75" fill="#F0C99C" fill-opacity=".42"/>
+  <circle cx="1444" cy="324" r="71" fill="#60717A"/>
+  <path fill="#43545B" d="m0 668 172-146 110 74 187-248 177 215 171-281 156 203 104-113 212 247 126-160 142 146 143-72v387H0z"/>
+  <path fill="#65716F" d="m0 755 161-101 143 63 178-174 166 151 207-219 197 190 178-131 148 129 135-96 166 83 121-45v315H0z"/>
+  <path fill="#D4C1A0" fill-opacity=".66" d="m469 482 88-134 89 108-69-47-38 35-26-11-44 49Zm357-194 73-103 91 159-79-76-34 28-26-22-25 14Zm596 75 66-79 68 102-65-39-26 19-30-14-13 11Z"/>
+  <path fill="#394B48" d="m0 740 189-69 116 45 150-104 159 89 153-99 155 95 145-88 116 72 124-58 132 62 150-92 111 46v481H0z"/>
+  <path fill="#263D3B" d="m0 824 154-50 169 65 148-78 129 63 140-83 134 80 150-67 140 62 159-79 131 74 173-45 73 28v326H0z"/>
+  <g fill="#B9A17D" fill-opacity=".8">
+    <path d="m128 695 54-15 22 10-54 20-22-15Zm79 27 62-20 24 12-61 20-25-12Zm816-81 68-29 24 14-68 28-24-13Zm89 25 50-21 21 12-49 19-22-10Zm378-45 52-22 21 13-49 20-24-11Zm82 37 62-24 19 12-58 21-23-9Z"/>
+  </g>
+  <g fill="#FFC078" fill-opacity=".93">
+    <circle cx="176" cy="704" r="3"/><circle cx="212" cy="731" r="2.5"/><circle cx="1015" cy="641" r="3"/>
+    <circle cx="1061" cy="669" r="2.5"/><circle cx="1487" cy="626" r="3"/><circle cx="1551" cy="653" r="2.5"/>
+    <circle cx="1633" cy="692" r="2"/>
+  </g>
+  <path fill="#1B302F" d="M0 846c171-77 281-57 408 16 139-84 263-86 397-5 133-75 252-93 392-4 166-97 376-65 603 10v257H0V846Z"/>
+  <path fill="url(#road)" d="M892 1120c71-111 116-207 121-276 5-73-42-89-26-156 13-51 65-94 148-131 36-16 73-32 107-51l33 53c-30 26-63 51-97 76-77 57-112 97-116 134-4 50 63 88 53 161-10 71-48 132-103 190H892Z"/>
+  <path stroke="#E0CBA9" stroke-opacity=".55" stroke-width="5" stroke-dasharray="29 28" d="M1071 1120c45-86 82-157 78-222-2-51-45-82-33-131 11-43 57-79 121-121"/>
+  <path fill="#FFAE54" fill-opacity=".23" d="m1271 758 512-179-428 217-84-38Z"/>
+  <path fill="url(#beam)" d="m1271 758 512-179-428 217-84-38Z"/>
+  <g transform="translate(0 8)">
+    <circle cx="1183" cy="838" r="35" fill="#18252B" stroke="#121C20" stroke-width="8"/>
+    <circle cx="1285" cy="815" r="35" fill="#18252B" stroke="#121C20" stroke-width="8"/>
+    <path stroke="#EF7644" stroke-linecap="round" stroke-linejoin="round" stroke-width="15" d="m1188 834 39-48 32 25-29 14-22-5-20 14Zm40-47-19-28h-34m58 52 28-34 20 1"/>
+    <path fill="#1D292D" d="m1200 752 12-37 31-15 25 10 9 27-13 29-31 8-24-7-9-15Z"/>
+    <path fill="#10191E" d="m1205 752-22-10-2-12 25 5 7 11-8 6Z"/>
+    <path stroke="#E9D3B2" stroke-linecap="round" stroke-width="5" d="m1288 800 19-16m-93-6 17 6"/>
+    <path fill="url(#lamp)" d="M1268 750c0-25 16-43 35-43s35 18 35 43-16 43-35 43-35-18-35-43Z"/>
+    <circle cx="1303" cy="750" r="8" fill="#FFE3A2"/>
+  </g>
+  <path fill="url(#grain)" d="M0 0h1800v1120H0z"/>
+</svg>
