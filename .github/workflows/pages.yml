@@ -30,3 +30,40 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published files
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+
+          verify_file() {
+            local source="$1"
+            local path="$2"
+            local response
+            response="$(mktemp)"
+
+            for attempt in $(seq 1 10); do
+              if curl --fail --location --silent --show-error --max-time 30 \
+                "${PAGE_URL}${path}" --output "$response" &&
+                cmp --silent "$source" "$response"; then
+                rm "$response"
+                echo "Verified ${path}"
+                return 0
+              fi
+              sleep 3
+            done
+
+            rm "$response"
+            echo "Published file did not match: ${path}" >&2
+            return 1
+          }
+
+          verify_file index.html index.html
+          verify_file styles.css styles.css
+          verify_file navbar.js navbar.js
+          verify_file motion.js motion.js
+          verify_file glass.js glass.js
+          verify_file "bg/Azilal Valley at Golden Hour computer mode.png" \
+            "bg/Azilal%20Valley%20at%20Golden%20Hour%20computer%20mode.png"
+          verify_file "bg/Azilal_ Atlas Mountains and Waterfalls mobile mode.png" \
+            "bg/Azilal_%20Atlas%20Mountains%20and%20Waterfalls%20mobile%20mode.png"
