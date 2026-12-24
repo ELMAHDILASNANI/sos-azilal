@@ -57,7 +57,34 @@ section{padding:80px var(--gutter)}
 .section-intro{max-width:680px;margin-bottom:48px}
 .section-intro h2{margin:6px 0 10px;font-family:var(--display);font-size:clamp(24px,3.2vw,36px);line-height:1.3;color:var(--forest-dark)}
 .section-intro p{margin:0;color:var(--muted)}
-.route-canvas{min-height:220px;border-radius:var(--radius-card)}
+.route-canvas{min-height:0;padding:clamp(10px,2vw,20px);border-radius:var(--radius-card);overflow:hidden}
+.route-map{display:block;width:100%;height:auto;aspect-ratio:960/360;overflow:visible}
+.route-canvas.is-compact .route-map{aspect-ratio:360/500}
+.route-scene-compact{display:none}
+.route-canvas.is-compact .route-scene-wide{display:none}
+.route-canvas.is-compact .route-scene-compact{display:inline}
+.route-terrain-far{fill:#d7ded0}
+.route-terrain-near{fill:#c1cfbd}
+.route-ridge{fill:none;stroke:rgba(37,61,49,.14);stroke-width:2}
+.route-road-edge{fill:none;stroke:#253d31;stroke-width:34;stroke-linecap:round;stroke-linejoin:round}
+.route-road{fill:none;stroke:#738174;stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
+.route-road-center{fill:none;stroke:#f7f5ee;stroke-width:2;stroke-dasharray:9 11;stroke-linecap:round}
+.route-point{fill:#f7f5ee;stroke:#c96b38;stroke-width:5}
+.route-label-bg{fill:#f7f5ee;stroke:rgba(37,61,49,.16);stroke-width:1.5}
+.route-label{fill:#182e25;font-family:var(--display);font-size:17px;font-weight:700;text-anchor:middle;direction:rtl}
+.route-label-small{fill:#59685e;font-family:var(--body);font-size:11px;text-anchor:middle;direction:rtl}
+.route-car-body{fill:#e58950;stroke:#182e25;stroke-width:2}
+.route-car-window{fill:#e9e8df;stroke:#182e25;stroke-width:1.5}
+.route-wheel{fill:#182e25}
+.route-hazard{fill:#c96b38}
+.tow-truck-body{fill:#c96b38;stroke:#182e25;stroke-width:2}
+.tow-truck-cab{fill:#253d31;stroke:#182e25;stroke-width:2}
+.tow-truck-window{fill:#e9e8df}
+.tow-truck-wheel{fill:#182e25;stroke:#f7f5ee;stroke-width:1.5}
+.route-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.route-status li{min-height:44px;display:grid;place-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;text-align:center;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.route-status li.is-active{border-color:var(--orange);background:rgba(229,137,80,.16);color:var(--forest-dark);font-weight:700}
+@media(max-width:640px){.route-status{gap:6px}.route-status li{min-height:54px;padding:6px 4px;font-size:12px;line-height:1.5}}
 .steps,.service-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .step-card,.service-card{padding:24px;border-radius:var(--radius-card)}
 .step-card h3,.service-card h3{margin:0 0 8px;font-family:var(--display);font-size:19px;color:var(--forest-dark)}
@@ -110,13 +137,85 @@ footer{padding:28px var(--gutter);text-align:center;color:var(--muted);font-size
       </div>
     </div>
   </section>
-  <section class="route" aria-label="مسار التدخل المباشر">
+  <section class="route" id="route" aria-label="مسار التدخل المباشر">
     <div class="section-intro">
       <p class="eyebrow">أزيلال • بين الويدان • أوزود</p>
       <h2>مسار التدخل المباشر</h2>
       <p>رسم متحرك لمسار المساعدة بين أزيلال وبين الويدان</p>
     </div>
-    <div class="route-canvas" aria-hidden="true"></div>
+    <div class="route-canvas" id="route-canvas">
+      <svg class="route-map" id="route-map" viewBox="0 0 960 360" role="img" aria-labelledby="route-map-title route-map-description">
+        <title id="route-map-title">مسار المساعدة من أزيلال إلى بين الويدان</title>
+        <desc id="route-map-description">رسم تخطيطي لطريق جبلي متعرج. شاحنة المساعدة تنطلق من أزيلال نحو سيارة متعطلة قرب بين الويدان.</desc>
+        <g class="route-scene route-scene-wide">
+          <path class="route-terrain-far" d="M0 0h960v205l-115-58-96 45-110-91-93 83-118-85-101 82L0 111Z"/>
+          <path class="route-ridge" d="m0 111 101-82 118 85 93-83 110 91 96-45 115 91 101-82 115 58"/>
+          <path class="route-terrain-near" d="M0 222 110 169l106 61 116-83 116 83 106-49 113 76 111-58 82 35v126H0Z"/>
+          <path class="route-ridge" d="m0 222 110-53 106 61 116-83 116 83 106-49 113 76 111-58 82 35"/>
+          <path class="route-road-edge route-path" d="M105 278 C160 244 173 163 244 177 S321 261 383 229 S467 145 530 170 S611 247 675 195 S765 111 850 108"/>
+          <path class="route-road" d="M105 278 C160 244 173 163 244 177 S321 261 383 229 S467 145 530 170 S611 247 675 195 S765 111 850 108"/>
+          <path class="route-road-center" d="M105 278 C160 244 173 163 244 177 S321 261 383 229 S467 145 530 170 S611 247 675 195 S765 111 850 108"/>
+          <circle class="route-point" cx="105" cy="278" r="9"/>
+          <circle class="route-point" cx="850" cy="108" r="9"/>
+          <rect class="route-label-bg" x="42" y="302" width="126" height="40" rx="12"/>
+          <text class="route-label" x="105" y="328">أزيلال</text>
+          <rect class="route-label-bg" x="770" y="48" width="160" height="42" rx="12"/>
+          <text class="route-label" x="850" y="75">بين الويدان</text>
+          <text class="route-label-small" x="495" y="320">طريق جبلي تخطيطي</text>
+          <g class="route-car" transform="translate(876 108)">
+            <rect class="route-car-body" x="-21" y="-12" width="42" height="22" rx="8"/>
+            <path class="route-car-window" d="m-12-10 5-8h13l7 8Z"/>
+            <circle class="route-wheel" cx="-12" cy="11" r="4"/>
+            <circle class="route-wheel" cx="12" cy="11" r="4"/>
+            <circle class="route-hazard" cx="0" cy="-22" r="3"/>
+          </g>
+          <g class="tow-truck" id="tow-truck-wide">
+            <rect class="tow-truck-body" x="-25" y="-13" width="31" height="19" rx="4"/>
+            <path class="tow-truck-cab" d="M6-12h10l9 9V6H6Z"/>
+            <path class="tow-truck-window" d="M10-9h5l6 6H10Z"/>
+            <circle class="tow-truck-wheel" cx="-16" cy="8" r="6"/>
+            <circle class="tow-truck-wheel" cx="15" cy="8" r="6"/>
+            <path d="M-24-17h17" fill="none" stroke="#182e25" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g class="route-scene route-scene-compact">
+          <path class="route-terrain-far" d="M0 0h360v500H0Z"/>
+          <path class="route-terrain-near" d="M0 125 68 102l60 35 48-25 67 38 55-42 62 27v365H0Z"/>
+          <path class="route-ridge" d="m0 125 68-23 60 35 48-25 67 38 55-42 62 27"/>
+          <path class="route-terrain-near" d="m0 300 74-30 67 38 59-33 67 39 57-28 36 16v198H0Z"/>
+          <path class="route-ridge" d="m0 300 74-30 67 38 59-33 67 39 57-28 36 16"/>
+          <path class="route-road-edge route-path" d="M180 431 C94 412 82 376 147 350 S260 316 208 278 S77 244 130 207 S263 174 215 140 S111 105 180 70"/>
+          <path class="route-road" d="M180 431 C94 412 82 376 147 350 S260 316 208 278 S77 244 130 207 S263 174 215 140 S111 105 180 70"/>
+          <path class="route-road-center" d="M180 431 C94 412 82 376 147 350 S260 316 208 278 S77 244 130 207 S263 174 215 140 S111 105 180 70"/>
+          <circle class="route-point" cx="180" cy="431" r="9"/>
+          <circle class="route-point" cx="180" cy="70" r="9"/>
+          <rect class="route-label-bg" x="105" y="453" width="150" height="38" rx="12"/>
+          <text class="route-label" x="180" y="478">أزيلال</text>
+          <rect class="route-label-bg" x="103" y="13" width="154" height="38" rx="12"/>
+          <text class="route-label" x="180" y="38">بين الويدان</text>
+          <g class="route-car" transform="translate(224 70) rotate(-8)">
+            <rect class="route-car-body" x="-21" y="-12" width="42" height="22" rx="8"/>
+            <path class="route-car-window" d="m-12-10 5-8h13l7 8Z"/>
+            <circle class="route-wheel" cx="-12" cy="11" r="4"/>
+            <circle class="route-wheel" cx="12" cy="11" r="4"/>
+            <circle class="route-hazard" cx="0" cy="-22" r="3"/>
+          </g>
+          <g class="tow-truck" id="tow-truck-compact">
+            <rect class="tow-truck-body" x="-25" y="-13" width="31" height="19" rx="4"/>
+            <path class="tow-truck-cab" d="M6-12h10l9 9V6H6Z"/>
+            <path class="tow-truck-window" d="M10-9h5l6 6H10Z"/>
+            <circle class="tow-truck-wheel" cx="-16" cy="8" r="6"/>
+            <circle class="tow-truck-wheel" cx="15" cy="8" r="6"/>
+            <path d="M-24-17h17" fill="none" stroke="#182e25" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+      <ol class="route-status" aria-label="حالة المساعدة" aria-live="polite">
+        <li data-route-status="0">تم استلام الطلب</li>
+        <li data-route-status="1">المساعدة في الطريق</li>
+        <li class="is-active" data-route-status="2" aria-current="step">وصلت المساعدة</li>
+      </ol>
+    </div>
   </section>
   <section class="how" id="how">
     <div class="section-intro">
@@ -248,6 +347,87 @@ glass('.topbar', { bevel: 18, strength: 30, tint: 'rgba(247,245,238,.3)' });
 glass('.hero-panel', { bevel: 45, strength: 60, blur: 3, tint: 'rgba(247,245,238,.4)' });
 glass('.step-card, .service-card', { bevel: 24, strength: 36, tint: 'rgba(247,245,238,.35)' });
 glass('.route-canvas', { bevel: 36, strength: 55 });
+
+const routeSection = document.querySelector('.route');
+const routeCanvas = document.querySelector('#route-canvas');
+const routeMap = document.querySelector('#route-map');
+const routeStatuses = [...document.querySelectorAll('[data-route-status]')];
+const routeMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const routeDuration = 10500;
+const departureTime = 1500;
+const arrivalTime = 8400;
+let routeElapsed = 0;
+let routeLastFrame = 0;
+let routeFrame = 0;
+let routeVisible = false;
+let routeStarted = false;
+let compactRoute = false;
+
+function setRouteStatus(active) {
+  routeStatuses.forEach((status, index) => {
+    const isActive = index === active;
+    status.classList.toggle('is-active', isActive);
+    if (isActive) status.setAttribute('aria-current', 'step');
+    else status.removeAttribute('aria-current');
+  });
+}
+
+function setRouteLayout() {
+  compactRoute = window.matchMedia('(max-width: 640px)').matches;
+  routeCanvas.classList.toggle('is-compact', compactRoute);
+  routeMap.setAttribute('viewBox', compactRoute ? '0 0 360 500' : '0 0 960 360');
+  renderRoute(routeElapsed);
+}
+
+function renderRoute(elapsed) {
+  const path = routeCanvas.querySelector(compactRoute ? '.route-scene-compact .route-path' : '.route-scene-wide .route-path');
+  const truck = document.querySelector(compactRoute ? '#tow-truck-compact' : '#tow-truck-wide');
+  if (!path || !truck) return;
+  const progress = Math.max(0, Math.min(1, (elapsed - departureTime) / (arrivalTime - departureTime)));
+  const distance = path.getTotalLength() * progress;
+  const point = path.getPointAtLength(distance);
+  const next = path.getPointAtLength(Math.min(distance + 1, path.getTotalLength()));
+  const angle = Math.atan2(next.y - point.y, next.x - point.x) * 180 / Math.PI;
+  truck.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${angle})`);
+  setRouteStatus(elapsed < departureTime ? 0 : elapsed < arrivalTime ? 1 : 2);
+}
+
+function animateRoute(timestamp) {
+  if (!routeVisible) return;
+  if (routeLastFrame) routeElapsed = (routeElapsed + timestamp - routeLastFrame) % routeDuration;
+  routeLastFrame = timestamp;
+  renderRoute(routeElapsed);
+  routeFrame = requestAnimationFrame(animateRoute);
+}
+
+setRouteLayout();
+window.addEventListener('resize', setRouteLayout, { passive: true });
+if (routeMotionReduced) {
+  renderRoute(arrivalTime);
+  setRouteStatus(2);
+} else if ('IntersectionObserver' in window) {
+  const routeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      routeVisible = entry.isIntersecting;
+      if (routeVisible && !routeStarted) {
+        routeElapsed = 0;
+        routeStarted = true;
+      }
+      if (routeVisible && !routeFrame) {
+        routeLastFrame = 0;
+        routeFrame = requestAnimationFrame(animateRoute);
+      } else if (!routeVisible && routeFrame) {
+        cancelAnimationFrame(routeFrame);
+        routeFrame = 0;
+        routeLastFrame = 0;
+      }
+    });
+  }, { threshold: .2 });
+  routeObserver.observe(routeSection);
+} else {
+  renderRoute(arrivalTime);
+  setRouteStatus(2);
+}
 
 document.querySelectorAll('[data-download-url]').forEach(link => {
   if (link.dataset.downloadUrl) link.href = link.dataset.downloadUrl;
