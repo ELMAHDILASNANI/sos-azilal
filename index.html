@@ -1,158 +1,300 @@
-<!doctype html>
-<html lang="ary" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#e9e8df" />
-    <meta name="description" content="تطبيق عونة الطريق لطرقات إقليم أزيلال، بين أزيلال وبين الويدان وأوزود." />
-    <title>عونة الطريق — أزيلال</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال">
-        <span class="brand-mark">SOS</span>
-        <span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span>
-      </a>
-      <nav aria-label="القائمة الرئيسية">
-        <a href="#how">كيفاش كيخدم</a>
-        <a href="#features">المميزات</a>
-        <a href="#download">التحميل</a>
-        <span lang="tzm" class="nav-cta">ⵜⴰⵎⴰⵣⵉⵖⵜ</span>
-      </nav>
-      <a class="nav-cta glass-float" href="#download">حمل التطبيق</a>
-      <details class="mobile-nav">
-        <summary aria-label="حل القائمة"><span></span><span></span><span></span></summary>
-        <nav aria-label="قائمة الهاتف">
-          <a href="#how">كيفاش كيخدم</a>
-          <a href="#features">المميزات</a>
-          <a href="#download">التحميل</a>
-          <span lang="tzm">ⵜⴰⵎⴰⵣⵉⵖⵜ</span>
-        </nav>
-      </details>
-    </header>
+<!DOCTYPE html>
+<html lang="ary" dir="rtl" class="css-glass">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9e8df">
+<meta name="description" content="تطبيق عونة الطريق لطرقات إقليم أزيلال، بين أزيلال وبين الويدان وأوزود.">
+<title>عونة الطريق — أزيلال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+:root{color-scheme:light;--mineral:#e9e8df;--forest:#253d31;--forest-dark:#182e25;--ink:#23342d;--muted:#59685e;--paper:#f7f5ee;--line:rgba(43,61,48,.18);--orange:#c96b38;--orange-bright:#e58950;--display:"Noto Sans Arabic","IBM Plex Sans Arabic",sans-serif;--body:"IBM Plex Sans Arabic","Noto Sans Arabic",sans-serif;--gutter:clamp(22px,7vw,112px);--radius-card:16px;--ease-out:cubic-bezier(.2,.75,.25,1);--motion-fast:180ms;--motion-medium:420ms}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--mineral);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--orange-bright);color:var(--forest-dark)}
+.topbar{position:fixed;z-index:20;isolation:isolate;top:15px;right:var(--gutter);left:var(--gutter);display:flex;min-height:70px;align-items:center;justify-content:space-between;padding:9px 17px;border-radius:28px;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .24s ease;will-change:transform}
+.topbar.is-hidden{transform:translateY(calc(-100% - 20px));opacity:0;pointer-events:none}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand-mark{padding:2px 6px;border:1px solid rgba(201,107,56,.63);border-radius:5px;color:var(--orange);font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.5}
+.brand-name{color:var(--forest);font-family:var(--display);font-size:23px;font-weight:600;line-height:1.3}
+.topbar nav{display:flex;align-items:center;gap:clamp(18px,3vw,42px);color:#34473b;font-size:14px}
+.topbar nav a{background:linear-gradient(var(--orange),var(--orange)) no-repeat right bottom/0 1px;transition:color var(--motion-fast) ease,background-size var(--motion-fast) ease}
+.topbar nav a:hover{color:var(--orange);background-size:100% 1px}
+.nav-cta{padding:8px 16px;border-radius:10px;background:var(--forest);color:#f7f5ee;font-size:14px;font-weight:600}
+.nav-cta:hover{background:var(--forest-dark)}
+.mobile-nav{display:none}
+@media (max-width:860px){
+.topbar nav,.topbar>.nav-cta{display:none}
+.mobile-nav{display:block;position:relative}
+.mobile-nav summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:8px}
+.mobile-nav summary span{display:block;width:22px;height:2px;background:var(--forest);border-radius:2px}
+.mobile-nav nav{position:absolute;top:100%;left:0;margin-top:10px;padding:16px;border-radius:12px;background:var(--paper);box-shadow:0 12px 35px rgba(31,48,39,.15);display:flex;flex-direction:column;gap:12px;min-width:180px}
+.brand-name{font-size:17px}
+}
+.brand-name small{display:block;font-size:11px;line-height:1.4}
+.hero{position:relative;min-height:90vh;display:grid;align-items:center;padding:140px var(--gutter) 80px;overflow:hidden}
+.hero-art{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 75% 30%,#e58950 0 9%,transparent 10%),linear-gradient(160deg,transparent 55%,#38584a 55% 72%,#1e9aa0 72%),linear-gradient(200deg,transparent 45%,#7b97a2 45%),linear-gradient(#5f97bd,#dbe9ee)}
+.hero-art picture{display:block;width:100%;height:100%;transform:translate3d(var(--parallax-x,0),var(--parallax-y,0),0);transition:transform .15s ease-out}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.hero-panel{position:relative;z-index:1;max-width:680px;padding:clamp(28px,5vw,56px);border-radius:24px}
+.eyebrow{margin:0 0 6px;color:var(--orange);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,107,56,.6)}70%{box-shadow:0 0 0 10px rgba(201,107,56,0)}100%{box-shadow:0 0 0 0 rgba(201,107,56,0)}}
+h1{margin:10px 0 16px;font-family:var(--display);font-size:clamp(30px,5vw,52px);line-height:1.25;color:var(--forest-dark)}
+.hero-copy{margin:0 0 28px;color:var(--ink);font-size:clamp(15px,1.8vw,18px);max-width:52ch}
+.hero-actions,.download-actions{display:flex;flex-wrap:wrap;gap:12px}
+.primary-link,.secondary-link{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:12px;font-weight:600;font-size:15px;transition:transform var(--motion-fast) ease}
+.primary-link{background:var(--forest);color:#f7f5ee;box-shadow:0 10px 24px rgba(37,61,49,.25)}
+.secondary-link{background:rgba(255,255,255,.6);color:var(--forest-dark);border:1px solid var(--line)}
+.primary-link:hover,.secondary-link:hover{transform:translateY(-2px)}
+section{padding:80px var(--gutter)}
+.section-intro{max-width:680px;margin-bottom:48px}
+.section-intro h2{margin:6px 0 10px;font-family:var(--display);font-size:clamp(24px,3.2vw,36px);line-height:1.3;color:var(--forest-dark)}
+.section-intro p{margin:0;color:var(--muted)}
+.route-canvas{min-height:220px;border-radius:var(--radius-card)}
+.steps,.service-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.step-card,.service-card{padding:24px;border-radius:var(--radius-card)}
+.step-card h3,.service-card h3{margin:0 0 8px;font-family:var(--display);font-size:19px;color:var(--forest-dark)}
+.step-card p,.service-card p{margin:0;color:var(--ink);font-size:15px}
+.download{text-align:center}
+.download .section-intro{margin-inline:auto}
+.download-actions{justify-content:center}
+footer{padding:28px var(--gutter);text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.topbar,.hero-panel,.step-card,.service-card,.route-canvas{background:rgba(247,245,238,.3);-webkit-backdrop-filter:blur(8px) saturate(160%);backdrop-filter:blur(8px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 1px 2px 2px rgba(255,255,255,.8),inset -1px -2px 2px rgba(255,255,255,.5),0 12px 32px rgba(24,46,37,.18)}
+.motion-ready [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s var(--ease-out)}
+.motion-ready [data-reveal].is-visible{opacity:1;transform:none}
+.page-hidden *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<header class="topbar" id="header">
+  <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال"><span class="brand-mark">SOS</span><span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span></a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="#how">كيفاش كيخدم</a>
+    <a href="#features">المميزات</a>
+    <a href="#download">التحميل</a>
+    <span lang="tzm" class="nav-cta">ⵜⴰⵎⴰⵣⵉⵖⵜ</span>
+  </nav>
+  <a class="nav-cta glass-float" href="#download">حمل التطبيق</a>
+  <details class="mobile-nav">
+    <summary aria-label="حل القائمة"><span></span><span></span><span></span></summary>
+    <nav aria-label="قائمة الهاتف">
+      <a href="#how">كيفاش كيخدم</a>
+      <a href="#features">المميزات</a>
+      <a href="#download">التحميل</a>
+      <span lang="tzm">ⵜⴰⵎⴰⵣⵉⵖⵜ</span>
+    </nav>
+  </details>
+</header>
+<main id="home">
+  <section class="hero" id="hero">
+    <div class="hero-art" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 800px) and (orientation: portrait), (max-aspect-ratio: 4/5)" srcset="bg/Azilal_%20Atlas%20Mountains%20and%20Waterfalls%20mobile%20mode.png">
+        <img src="bg/Azilal Valley at Golden Hour computer mode.png" alt="" fetchpriority="high" onerror="this.style.display='none'">
+      </picture>
+    </div>
+    <div class="hero-panel">
+      <p class="eyebrow">الأربعاء 23 دجنبر • جبال أزيلال</p>
+      <a class="eyebrow" href="./request.html"><span class="pulse"></span>SOS READY</a>
+      <h1>طاحت بيك البيكالا فجبال أزيلال؟ عونة الطريق كيجي لعندك</h1>
+      <p class="hero-copy">تطبيق خفيف وسريع لطرقات إقليم أزيلال. ضغطة وحدة على SOS كتصيفط موقعك GPS للسيكليس وتبدا التتبع المباشر حتى يتصلح العطب.</p>
+      <div class="hero-actions">
+        <a class="primary-link" href="#download">تحميل لأندرويد (Android)</a>
+        <a class="secondary-link" href="#download">نسخة آيفون (iOS)</a>
+      </div>
+    </div>
+  </section>
+  <section class="route" aria-label="مسار التدخل المباشر">
+    <div class="section-intro">
+      <p class="eyebrow">أزيلال • بين الويدان • أوزود</p>
+      <h2>مسار التدخل المباشر</h2>
+      <p>رسم متحرك لمسار المساعدة بين أزيلال وبين الويدان</p>
+    </div>
+    <div class="route-canvas" aria-hidden="true"></div>
+  </section>
+  <section class="how" id="how">
+    <div class="section-intro">
+      <p class="eyebrow">3 خطوات</p>
+      <h2>كيفاش كيخدم التطبيق؟</h2>
+      <p>3 خطوات بساط باش تخرج من المأزق وترجع لطريقك بأمان.</p>
+    </div>
+    <div class="steps">
+      <article class="step-card"><h3>1. ضغط على زر SOS</h3><p>كتأكد رقمك بسرعة ويتصيفط موقعك الدقيق أوتوماتيكيا للسيكليس.</p></article>
+      <article class="step-card"><h3>2. شات وتأكيد مزدوج</h3><p>صيفط صور أو أوديو للعطب وتافقو بجوج على تفاصيل الإصلاح والوصول.</p></article>
+      <article class="step-card"><h3>3. تتبع مباشر وإصلاح</h3><p>تابع السيكليس فالخريطة لحظة بلحظة حتى يوصل ويصلح ليك الدراجة.</p></article>
+    </div>
+  </section>
+  <section class="features" id="features">
+    <div class="section-intro">
+      <p class="eyebrow">علاش عونة الطريق؟</p>
+      <h2>مصمم خصيصا لطرقات أزيلال والجبال اللي فيها التغطية ضعيفة.</h2>
+    </div>
+    <div class="service-grid">
+      <article class="service-card"><h3>يشتغل حتى فضعف الشبكة (Offline-First)</h3><p>الرسائل والموقع كيتحفظو محليا وكيتصيفطو أوتوماتيكيا غير ترجع الإشارة.</p></article>
+      <article class="service-card"><h3>أمان وخصوصية مضمونة</h3><p>حماية من الطلبات الوهمية بـ OTP ومسح الموقع الدقيق بعد 24 ساعة من الخدمة.</p></article>
+      <article class="service-card"><h3>تأكيد مزدوج للوضوح</h3><p>كل اتفاق كيتوثق بالتوقيت من عند السيكليس والزبون بجوج قبل بداية المهمة.</p></article>
+      <article class="service-card"><h3>واجهة بالدارجة وتيفيناغ</h3><p>تقدر تبدل لغة التطبيق فأي لحظة بين الدارجة المغربية والأمازيغية (ⵜⴰⵎⴰⵣⵉⵖⵜ).</p></article>
+    </div>
+  </section>
+  <section class="download" id="download">
+    <div class="section-intro">
+      <p class="eyebrow">خلي عونة الطريق ديما فتيليفونك</p>
+      <h2>حمل تطبيق الزبون مجانا</h2>
+      <p>وكون هاني فأي خرجة بالدراجة، سواء فمركز أزيلال أو فالجبال والطرقات البعيدة.</p>
+    </div>
+    <div class="download-actions">
+      <a class="primary-link" data-download-url="#" href="#">تحميل لأندرويد</a>
+      <a class="secondary-link" data-download-url="#" href="#">نسخة آيفون</a>
+    </div>
+  </section>
+</main>
+<footer><p>عونة الطريق — أزيلال</p></footer>
+<script>
+function liquidGlass(el, options = {}) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const make = (tag, attrs, parent) => {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    parent.appendChild(node);
+    return node;
+  };
 
-    <main id="home">
-      <section class="hero" id="hero">
-        <div class="hero-art hero-art-responsive" aria-hidden="true">
-          <picture>
-            <source
-              media="(max-width: 767px) and (orientation: portrait), (max-aspect-ratio: 4/5)"
-              srcset="./bg/Azilal_%20Atlas%20Mountains%20and%20Waterfalls%20mobile%20mode.png"
-            />
-            <img
-              class="landscape-image"
-              src="./bg/Azilal%20Valley%20at%20Golden%20Hour%20computer%20mode.png"
-              alt=""
-              fetchpriority="high"
-            />
-          </picture>
-        </div>
-        <div class="hero-panel glass-primary">
-          <p class="eyebrow">الأربعاء 23 دجنبر • جبال أزيلال</p>
-          <a class="eyebrow" href="./request.html"><span class="pulse"></span>SOS READY</a>
-          <h1>طاحت بيك البيكالا فجبال أزيلال؟<br /><span>عونة الطريق كيجي لعندك</span></h1>
-          <p class="hero-lead">تطبيق خفيف وسريع لطرقات إقليم أزيلال. ضغطة وحدة على SOS كتصيفط موقعك GPS للسيكليس وتبدا التتبع المباشر حتى يتصلح العطب.</p>
-          <a class="primary-link" href="#download" aria-disabled="true" data-download-url="">تحميل لأندرويد (Android)</a>
-          <a class="nav-cta glass-float" href="#download" aria-disabled="true" data-download-url="">نسخة آيفون (iOS)</a>
-          <p class="service-area">أزيلال • بين الويدان • أوزود</p>
-        </div>
-        <div class="hero-caption glass-float"><span class="caption-mark"></span><span>31.96°N</span></div>
-        <a class="scroll-hint" href="#route">مسار التدخل المباشر <span>↓</span></a>
-      </section>
+  el.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,.18), inset 1px 2px 2px rgba(255,255,255,.45), inset -1px -2px 2px rgba(255,255,255,.3), inset 0 0 22px rgba(0,0,0,.14), 0 10px 30px rgba(0,0,0,.28)';
+  el.style.backgroundColor = options.tint ?? 'rgba(255,255,255,.025)';
 
-      <section class="section services" id="route">
-        <div class="section-intro">
-          <p class="eyebrow">31.96°N</p>
-          <h2>مسار التدخل المباشر</h2>
-          <p>رسم متحرك لمسار المساعدة بين أزيلال وبين الويدان</p>
-        </div>
-      </section>
+  if (!/Chrome\//.test(navigator.userAgent)) {
+    el.style.backdropFilter = el.style.webkitBackdropFilter = 'blur(10px)';
+    return;
+  }
 
-      <section class="section how" id="how">
-        <div class="section-intro">
-          <h2>كيفاش كيخدم التطبيق؟</h2>
-          <p>3 خطوات بساط باش تخرج من المأزق وترجع لطريقك بأمان.</p>
-        </div>
-        <div class="steps">
-          <article class="step-card glass-frost">
-            <span class="step-mark" aria-hidden="true">1</span>
-            <div><h3>1. ضغط على زر SOS</h3><p>كتأكد رقمك بسرعة ويتصيفط موقعك الدقيق أوتوماتيكيا للسيكليس.</p></div>
-          </article>
-          <article class="step-card glass-frost">
-            <span class="step-mark" aria-hidden="true">2</span>
-            <div><h3>2. شات وتأكيد مزدوج</h3><p>صيفط صور أو أوديو للعطب وتافقو بجوج على تفاصيل الإصلاح والوصول.</p></div>
-          </article>
-          <article class="step-card glass-frost">
-            <span class="step-mark" aria-hidden="true">3</span>
-            <div><h3>3. تتبع مباشر وإصلاح</h3><p>تابع السيكليس فالخريطة لحظة بلحظة حتى يوصل ويصلح ليك الدراجة.</p></div>
-          </article>
-        </div>
-      </section>
+  const id = 'glass-' + Math.random().toString(36).slice(2);
+  const svg = make('svg', { width: 0, height: 0, style: 'position:absolute' }, document.body);
+  const filter = make('filter', { id, filterUnits: 'userSpaceOnUse', x: 0, y: 0, 'color-interpolation-filters': 'sRGB' }, svg);
+  const map = make('feImage', { x: 0, y: 0, preserveAspectRatio: 'none', result: 'map' }, filter);
+  const channels = [
+    ['r', 1.035, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+    ['g', 1, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],
+    ['b', .965, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0'],
+  ];
+  const passes = channels.map(([name, factor, matrix]) => {
+    const node = make('feDisplacementMap', { in: 'SourceGraphic', in2: 'map', xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' + name }, filter);
+    make('feColorMatrix', { in: 'd' + name, type: 'matrix', values: matrix, result: name }, filter);
+    return { node, factor };
+  });
+  const add = { operator: 'arithmetic', k2: 1, k3: 1 };
+  make('feComposite', { ...add, in: 'r', in2: 'g', result: 'rg' }, filter);
+  make('feComposite', { ...add, in: 'rg', in2: 'b' }, filter);
 
-      <section class="section services" id="features">
-        <div class="section-intro">
-          <h2>علاش عونة الطريق؟</h2>
-          <p>مصمم خصيصا لطرقات أزيلال والجبال اللي فيها التغطية ضعيفة.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card glass-frost">
-            <h3>يشتغل حتى فضعف الشبكة (Offline-First)</h3>
-            <p>الرسائل والموقع كيتحفظو محليا وكيتصيفطو أوتوماتيكيا غير ترجع الإشارة.</p>
-          </article>
-          <article class="service-card glass-frost">
-            <h3>أمان وخصوصية مضمونة</h3>
-            <p>حماية من الطلبات الوهمية بـ OTP ومسح الموقع الدقيق بعد 24 ساعة من الخدمة.</p>
-          </article>
-          <article class="service-card glass-frost">
-            <h3>تأكيد مزدوج للوضوح</h3>
-            <p>كل اتفاق كيتوثق بالتوقيت من عند السيكليس والزبون بجوج قبل بداية المهمة.</p>
-          </article>
-          <article class="service-card glass-frost">
-            <h3>واجهة بالدارجة وتيفيناغ</h3>
-            <p>تقدر تبدل لغة التطبيق فأي لحظة بين الدارجة المغربية والأمازيغية (ⵜⴰⵎⴰⵣⵉⵖⵜ).</p>
-          </article>
-        </div>
-      </section>
+  function update() {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    if (!w || !h) return;
+    const size = Math.min(w, h);
+    const css = getComputedStyle(el).borderTopLeftRadius;
+    const radius = Math.min(css.endsWith('%') ? parseFloat(css) / 100 * size : parseFloat(css) || 0, size / 2);
+    const bevel = options.bevel ?? size * .14;
+    const strength = options.strength ?? size * .23;
+    const sd = (x, y) => {
+      const qx = Math.abs(x) - w / 2 + radius, qy = Math.abs(y) - h / 2 + radius;
+      return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - radius;
+    };
+    const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const px = x + .5 - w / 2, py = y + .5 - h / 2;
+        const nx = sd(px + 1, py) - sd(px - 1, py), ny = sd(px, py + 1) - sd(px, py - 1);
+        const len = Math.hypot(nx, ny) || 1;
+        const k = Math.pow(Math.min(Math.max(1 + sd(px, py) / bevel, 0), 1), 2.2);
+        const i = (y * w + x) * 4;
+        img.data[i] = 127.5 - nx / len * k * 127.5;
+        img.data[i + 1] = 127.5 - ny / len * k * 127.5;
+        img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    for (const node of [filter, map]) {
+      node.setAttribute('width', w);
+      node.setAttribute('height', h);
+    }
+    map.setAttribute('href', canvas.toDataURL());
+    for (const { node, factor } of passes) node.setAttribute('scale', strength * 2 * factor);
+    el.style.backdropFilter = `url(#${id}) blur(${options.blur ?? 2}px) saturate(1.3)`;
+  }
 
-      <section class="contact-section section" id="download">
-        <div>
-          <h2>خلي عونة الطريق ديما فتيليفونك</h2>
-          <p>حمل تطبيق الزبون مجانا وكون هاني فأي خرجة بالدراجة، سواء فمركز أزيلال أو فالجبال والطرقات البعيدة.</p>
-        </div>
-        <div>
-          <a class="primary-link" href="#download" aria-disabled="true" data-download-url="">تحميل التطبيق (Android)</a>
-          <a class="contact-link glass-frost" href="#download" aria-disabled="true" data-download-url="">تحميل لآيفون (iOS)</a>
-        </div>
-      </section>
-    </main>
+  new ResizeObserver(update).observe(el);
+}
 
-    <footer>
-      <a class="brand" href="#hero" aria-label="عونة الطريق أزيلال">
-        <span class="brand-mark">SOS</span>
-        <span class="brand-name">عونة الطريق — أزيلال</span>
-      </a>
-      <p>عونة الطريق أزيلال © 2026 — خدمة مساعدة الدراجات بالأطلس الكبير</p>
-      <a href="#hero">من نحن</a>
-      <a href="./request.html#privacy">سياسة الخصوصية</a>
-      <a href="./request.html#terms">شروط الاستخدام</a>
-    </footer>
-    <script>
-      document.querySelectorAll("[data-download-url]").forEach((link) => {
-        const url = link.dataset.downloadUrl;
-        if (url) {
-          link.href = url;
-          link.removeAttribute("aria-disabled");
-        } else {
-          link.addEventListener("click", (event) => event.preventDefault());
-        }
-      });
-    </script>
-    <script src="./motion.js" defer></script>
-    <script src="./navbar.js" defer></script>
-    <script src="./glass.js" defer></script>
-  </body>
+document.querySelectorAll('.hero-art source').forEach(s =>
+  s.setAttribute('srcset', s.getAttribute('srcset').replaceAll(' ', '%20')));
+
+const style = document.createElement('style');
+style.textContent = `body{background:
+  radial-gradient(circle at 15% 30%, rgba(229,137,80,.45), transparent 28%),
+  radial-gradient(circle at 85% 55%, rgba(81,103,81,.5), transparent 32%),
+  radial-gradient(circle at 30% 80%, rgba(95,151,189,.45), transparent 30%),
+  var(--mineral)}`;
+document.head.append(style);
+
+const glass = (selector, options) =>
+  document.querySelectorAll(selector).forEach(el => liquidGlass(el, options));
+glass('.topbar', { bevel: 18, strength: 30, tint: 'rgba(247,245,238,.3)' });
+glass('.hero-panel', { bevel: 45, strength: 60, blur: 3, tint: 'rgba(247,245,238,.4)' });
+glass('.step-card, .service-card', { bevel: 24, strength: 36, tint: 'rgba(247,245,238,.35)' });
+glass('.route-canvas', { bevel: 36, strength: 55 });
+
+document.querySelectorAll('[data-download-url]').forEach(link => {
+  if (link.dataset.downloadUrl) link.href = link.dataset.downloadUrl;
+});
+
+const navbar = document.querySelector('.topbar');
+let previousY = window.scrollY;
+navbar.addEventListener('focusin', () => navbar.classList.remove('is-hidden'));
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  const hide = y > previousY && y > 1 && !navbar.contains(document.activeElement);
+  if (y !== previousY) navbar.classList.toggle('is-hidden', hide);
+  previousY = y;
+}, { passive: true });
+
+const root = document.documentElement;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('visibilitychange', () => root.classList.toggle('page-hidden', document.hidden));
+
+const heroArt = document.querySelector('.hero-art');
+const picture = heroArt?.querySelector('picture');
+if (picture && !reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const move = (x, y) => {
+    picture.style.setProperty('--parallax-x', `${x}px`);
+    picture.style.setProperty('--parallax-y', `${y}px`);
+  };
+  document.querySelector('.hero').addEventListener('pointermove', e => {
+    const b = heroArt.getBoundingClientRect();
+    move(((e.clientX - b.left) / b.width - .5) * -12, ((e.clientY - b.top) / b.height - .5) * -8);
+  }, { passive: true });
+  document.querySelector('.hero').addEventListener('pointerleave', () => move(0, 0));
+}
+
+if (!reducedMotion && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-visible');
+    observer.unobserve(entry.target);
+  }), { threshold: .12 });
+  document.querySelectorAll('.section-intro, .step-card, .service-card, footer > *').forEach(el => {
+    el.dataset.reveal = '';
+    observer.observe(el);
+  });
+  root.classList.add('motion-ready');
+} else {
+  root.classList.remove('motion-ready');
+}
+</script>
+</body>
 </html>
