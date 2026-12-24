@@ -268,7 +268,7 @@ function liquidGlass(el, options = {}) {
   el.style.backgroundColor = options.tint ?? 'rgba(255,255,255,.025)';
 
   if (!/Chrome\//.test(navigator.userAgent)) {
-    el.style.backdropFilter = el.style.webkitBackdropFilter = 'blur(10px)';
+    el.style.backdropFilter = el.style.webkitBackdropFilter = 'blur(2.5px)';
     return;
   }
 
