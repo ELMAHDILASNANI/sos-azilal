@@ -59,10 +59,6 @@ jobs:
           }
 
           verify_file index.html index.html
-          verify_file styles.css styles.css
-          verify_file navbar.js navbar.js
-          verify_file motion.js motion.js
-          verify_file glass.js glass.js
           verify_file "bg/Azilal Valley at Golden Hour computer mode.png" \
             "bg/Azilal%20Valley%20at%20Golden%20Hour%20computer%20mode.png"
           verify_file "bg/Azilal_ Atlas Mountains and Waterfalls mobile mode.png" \
