@@ -54,6 +54,15 @@ h1{margin:10px 0 16px;font-family:var(--display);font-size:clamp(30px,5vw,52px);
 .hero-art{background:linear-gradient(180deg,#1e9aa0,#38584a 72%,#182e25)}
 .hero-art picture{inset:0 0 auto;width:100%;height:calc(100vw * 1.777896);-webkit-mask-image:linear-gradient(to bottom,#000 0 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0 84%,transparent 100%)}
 }
+@media (min-width:801px){
+.hero{min-height:100svh;align-items:start;padding:max(51svh,340px) var(--gutter) 42px}
+.hero-art img{object-position:center top}
+.hero-panel{width:min(100%,850px);max-width:850px;justify-self:start;padding:20px 28px;border-radius:20px}
+.hero-panel h1{margin:6px 0 8px;font-size:clamp(30px,2.65vw,38px);line-height:1.22}
+.hero-copy{max-width:60ch;margin-bottom:12px;font-size:15px;line-height:1.65}
+.hero-actions{gap:10px}
+.hero-actions .primary-link,.hero-actions .secondary-link{padding:10px 18px;font-size:14px}
+}
 .hero-actions,.download-actions{display:flex;flex-wrap:wrap;gap:12px}
 .primary-link,.secondary-link{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:12px;font-weight:600;font-size:15px;transition:transform var(--motion-fast) ease}
 .primary-link{background:var(--forest);color:#f7f5ee;box-shadow:0 10px 24px rgba(37,61,49,.25)}
