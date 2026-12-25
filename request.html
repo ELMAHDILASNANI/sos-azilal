@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -29,28 +28,9 @@
       <section class="hero">
         <div class="hero-art" aria-hidden="true">
           <img class="landscape-image" src="./assets/azilal-landscape.svg" alt="" fetchpriority="high" />
+          <span class="hero-depth-word">أزيلال</span>
           <img class="ridge-image" src="./assets/azilal-ridge.svg" alt="" />
         </div>
-        <svg class="hero-glass-title" aria-hidden="true" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="hero-glass-tint" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff" stop-opacity=".25" />
-              <stop offset="1" stop-color="#fff" stop-opacity=".12" />
-            </linearGradient>
-            <linearGradient id="hero-glass-edge" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff" stop-opacity=".92" />
-              <stop offset=".42" stop-color="#fff" stop-opacity=".5" />
-              <stop offset="1" stop-color="#fff" stop-opacity=".22" />
-            </linearGradient>
-            <clipPath id="hero-glass-clip" clipPathUnits="userSpaceOnUse">
-              <text class="hero-glass-type" id="hero-glass-clip-text" text-anchor="middle" lengthAdjust="spacingAndGlyphs">AZILAL</text>
-            </clipPath>
-          </defs>
-          <image class="hero-glass-image" id="hero-glass-image" clip-path="url(#hero-glass-clip)" preserveAspectRatio="none" />
-          <text class="hero-glass-shadow hero-glass-type" id="hero-glass-shadow" text-anchor="middle" lengthAdjust="spacingAndGlyphs">AZILAL</text>
-          <text class="hero-glass-tint hero-glass-type" id="hero-glass-tint-text" text-anchor="middle" lengthAdjust="spacingAndGlyphs">AZILAL</text>
-          <text class="hero-glass-edge hero-glass-type" id="hero-glass-edge-text" text-anchor="middle" lengthAdjust="spacingAndGlyphs">AZILAL</text>
-        </svg>
         <div class="hero-panel glass-primary">
           <p class="eyebrow"><span class="pulse"></span> ميكانيكي ديال المنطقة <span class="eyebrow-divider">·</span> أزيلال والنواحي</p>
           <h1>إلا حبساتك<br />الطريق، <span>حنا معاك.</span></h1>
@@ -108,7 +88,6 @@
     <footer><a class="brand" href="#home"><span class="brand-mark">SOS</span><span class="brand-name">أزيلال</span></a><p>ميكانيكي متنقل ديال أزيلال والنواحي.</p><a href="#request">طلب المساعدة <span>↗</span></a></footer>
     <dialog id="request-dialog" class="dialog glass-frost" aria-label="تفاصيل طلب النجدة"><button class="dialog-close" aria-label="سد">×</button><div id="dialog-content"></div></dialog>
     <script type="module" src="./app.js"></script>
-    <script src="./hero-glass.js" defer></script>
     <script src="./motion.js" defer></script>
     <script src="./navbar.js" defer></script>
     <script src="./glass.js" defer></script>
