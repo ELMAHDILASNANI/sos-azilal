@@ -50,12 +50,41 @@ a{color:inherit;text-decoration:none}
 .brand-name small{display:block;font-size:11px;line-height:1.4}
 .hero{position:relative;min-height:90vh;display:grid;align-items:center;padding:140px var(--gutter) 80px;overflow:hidden}
 .hero-art{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 75% 30%,#e58950 0 9%,transparent 10%),linear-gradient(160deg,transparent 55%,#38584a 55% 72%,#1e9aa0 72%),linear-gradient(200deg,transparent 45%,#7b97a2 45%),linear-gradient(#5f97bd,#dbe9ee)}
-.hero-art{isolation:isolate}
+.hero-art{isolation:isolate;perspective:1100px}
+.hero-art::before{content:"";position:absolute;z-index:1;inset:-12%;pointer-events:none;background:radial-gradient(ellipse at 68% 34%,rgba(255,220,166,.38),transparent 25%),radial-gradient(ellipse at 22% 70%,rgba(143,210,205,.22),transparent 34%);mix-blend-mode:screen;animation:mountain-atmosphere 12s ease-in-out infinite alternate}
+.hero-art::after{content:"";position:absolute;z-index:4;inset:48% 0 0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(13,37,38,.12) 72%,rgba(13,37,38,.22));mix-blend-mode:multiply}
 .azilal-word{position:absolute;z-index:3;top:clamp(105px,19vh,210px);left:50%;display:block;white-space:nowrap;pointer-events:none;user-select:none;font-family:Arial,Helvetica,sans-serif;font-size:clamp(76px,15vw,220px);font-weight:900;letter-spacing:.075em;line-height:.9;color:rgba(255,255,255,.22);-webkit-text-stroke:1px rgba(255,255,255,.42);text-shadow:0 12px 44px rgba(12,35,40,.22);mix-blend-mode:screen;opacity:.9;transform:translate3d(calc(-50% + var(--word-x,0px)),var(--word-y,0px),0) scale(var(--word-scale,1));transform-origin:center;will-change:transform;transition:color .35s ease}
 .hero-art picture{position:relative;z-index:2;display:block;width:100%;height:100%;transform:translate3d(var(--parallax-x,0),var(--parallax-y,0),0);transition:transform .15s ease-out}
 .hero-art img{position:relative;z-index:2}
 @media(max-width:800px) and (orientation:portrait){.azilal-word{top:clamp(110px,27vw,210px);font-size:clamp(58px,17vw,112px);letter-spacing:.045em;-webkit-text-stroke:.7px rgba(255,255,255,.48);opacity:.82}}
 @media(prefers-reduced-motion:reduce){.azilal-word{transform:translate3d(-50%,0,0);will-change:auto}}
+/* AZILAL cinematic mountain motion graphic */
+.hero-motion-layer{position:absolute;z-index:4;inset:0;overflow:hidden;pointer-events:none;transform:translate3d(var(--motion-x,0px),var(--motion-y,0px),0);will-change:transform}
+.azilal-word{z-index:5;animation:azilal-breathe 7s ease-in-out infinite,azilal-shimmer 11s linear infinite}
+.hero-sun-glow{position:absolute;width:clamp(180px,30vw,480px);aspect-ratio:1;top:7%;right:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,231,186,.26) 0,rgba(255,221,166,.1) 34%,transparent 70%);filter:blur(8px);animation:sun-drift 16s ease-in-out infinite alternate}
+.hero-mist{position:absolute;left:-20%;width:140%;height:24%;border-radius:50%;filter:blur(30px);background:linear-gradient(90deg,transparent,rgba(222,240,230,.16),rgba(255,245,220,.2),transparent);mix-blend-mode:screen}
+.hero-mist-one{top:54%;animation:mist-drift-one 19s ease-in-out infinite alternate}
+.hero-mist-two{top:68%;opacity:.65;transform:scaleX(-1);animation:mist-drift-two 25s ease-in-out infinite alternate}
+.mountain-motion-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:.65;filter:drop-shadow(0 1px 7px rgba(255,239,206,.22))}
+.ridge-trace{fill:none;stroke:rgba(235,246,230,.3);stroke-width:1.35;vector-effect:non-scaling-stroke;stroke-dasharray:5 13;animation:ridge-flow 34s linear infinite}
+.ridge-trace-back{opacity:.34;stroke-width:1}
+.ridge-trace-mid{opacity:.48;animation-duration:27s;animation-direction:reverse}
+.ridge-trace-front{opacity:.28;animation-duration:39s}
+.ridge-highlight{fill:none;stroke:url(#ridgeGlow);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:190 1800;stroke-dashoffset:190;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px rgba(255,236,198,.7));animation:ridge-scan 9s ease-in-out infinite}
+.hero-light-sweep{position:absolute;inset:-30% auto -30% -45%;width:28%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,246,218,.12),transparent);mix-blend-mode:screen;animation:light-sweep 14s ease-in-out infinite}
+.hero-particles{position:absolute;inset:0;opacity:.35;background-image:radial-gradient(circle,rgba(255,245,220,.8) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(215,241,232,.65) 0 1px,transparent 1.8px);background-size:137px 121px,191px 173px;background-position:12px 18px,80px 63px;mask-image:linear-gradient(180deg,transparent 8%,#000 48%,#000 90%,transparent)}
+@keyframes mountain-atmosphere{0%{transform:translate3d(-1%,0,0) scale(1)}100%{transform:translate3d(2%,-1.5%,0) scale(1.05)}}
+@keyframes azilal-breathe{0%,100%{opacity:.78;filter:blur(0);letter-spacing:.075em}50%{opacity:1;filter:blur(.35px);letter-spacing:.095em}}
+@keyframes azilal-shimmer{0%,72%,100%{text-shadow:0 12px 44px rgba(12,35,40,.22),0 0 0 rgba(255,245,220,0)}82%{text-shadow:0 12px 44px rgba(12,35,40,.22),0 0 28px rgba(255,245,220,.42)}}
+@keyframes sun-drift{0%{transform:translate3d(-10px,8px,0) scale(.94);opacity:.65}100%{transform:translate3d(28px,-14px,0) scale(1.12);opacity:1}}
+@keyframes mist-drift-one{0%{transform:translate3d(-5%,0,0) scaleX(.92)}100%{transform:translate3d(9%,-12px,0) scaleX(1.08)}}
+@keyframes mist-drift-two{0%{transform:translate3d(8%,0,0) scaleX(-.95)}100%{transform:translate3d(-8%,10px,0) scaleX(-1.08)}}
+@keyframes ridge-flow{to{stroke-dashoffset:-360}}
+@keyframes ridge-scan{0%,10%{stroke-dashoffset:190;opacity:0}28%{opacity:.9}70%{stroke-dashoffset:-1650;opacity:.8}88%,100%{stroke-dashoffset:-1650;opacity:0}}
+@keyframes light-sweep{0%,12%{left:-45%;opacity:0}25%{opacity:.8}55%{left:120%;opacity:.5}56%,100%{left:120%;opacity:0}}
+@media(max-width:800px) and (orientation:portrait){.mountain-motion-lines{opacity:.46}.ridge-trace{stroke-width:1}.hero-mist-one{top:61%}.hero-mist-two{top:73%}.hero-sun-glow{top:12%;right:2%;width:58vw}.azilal-word{animation-duration:8s,13s}}
+@media(prefers-reduced-motion:reduce){.hero-art::before,.azilal-word,.hero-sun-glow,.hero-mist,.ridge-trace,.ridge-highlight,.hero-light-sweep{animation:none!important}.hero-motion-layer{transform:none!important;will-change:auto}.azilal-word{opacity:.85}}
+
 .hero-art img{width:100%;height:100%;object-fit:cover}
 .hero-panel{position:relative;z-index:1;max-width:680px;padding:clamp(28px,5vw,56px);border-radius:24px}
 .eyebrow{margin:0 0 6px;color:var(--orange);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
@@ -191,6 +220,26 @@ footer{padding:28px var(--gutter);text-align:center;color:var(--muted);font-size
         <source media="(max-width: 800px) and (orientation: portrait), (max-aspect-ratio: 4/5)" srcset="bg/Azilal_%20Atlas%20Mountains%20and%20Waterfalls%20mobile%20mode.png">
         <img src="bg/Azilal Valley at Golden Hour computer mode.png" alt="" fetchpriority="high" onerror="this.style.display='none'">
       </picture>
+      <div class="hero-motion-layer" aria-hidden="true">
+        <span class="hero-sun-glow"></span>
+        <span class="hero-mist hero-mist-one"></span>
+        <span class="hero-mist hero-mist-two"></span>
+        <svg class="mountain-motion-lines" viewBox="0 0 1600 900" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ridgeGlow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#f7e7c8" stop-opacity="0"/>
+              <stop offset=".48" stop-color="#fff4d8" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#d9f0e7" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="ridge-trace ridge-trace-back" d="M-80 555 C120 470 180 360 340 420 S560 535 720 390 S930 280 1080 390 S1320 505 1680 300"/>
+          <path class="ridge-trace ridge-trace-mid" d="M-80 650 C130 560 240 480 390 520 S620 610 790 480 S1020 385 1160 490 S1400 590 1680 410"/>
+          <path class="ridge-trace ridge-trace-front" d="M-80 760 C150 650 280 620 440 665 S690 730 860 625 S1120 520 1280 635 S1480 690 1680 560"/>
+          <path class="ridge-highlight" d="M-80 555 C120 470 180 360 340 420 S560 535 720 390 S930 280 1080 390 S1320 505 1680 300"/>
+        </svg>
+        <span class="hero-light-sweep"></span>
+        <span class="hero-particles"></span>
+      </div>
     </div>
     <div class="hero-panel">
       <p class="eyebrow"><span id="hero-date">مشروع قيد التطوير</span> • جبال أزيلال</p>
@@ -469,42 +518,35 @@ document.addEventListener('visibilitychange', () => {
 const heroArt = document.querySelector('.hero-art');
 const picture = heroArt?.querySelector('picture');
 const azilalWord = heroArt?.querySelector('.azilal-word');
-if (picture && azilalWord && !reducedMotion) {
+const heroMotionLayer = heroArt?.querySelector('.hero-motion-layer');
+if (picture && azilalWord && heroMotionLayer && !reducedMotion) {
   const hero = document.querySelector('.hero');
-  let pointerX = 0;
-  let pointerY = 0;
-  let scrollY = 0;
-  let frame = 0;
+  let pointerX = 0, pointerY = 0, scrollProgress = 0, frame = 0;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const paintHeroParallax = () => {
+  const paintHeroMotion = () => {
     frame = 0;
-    picture.style.setProperty('--parallax-x', `${pointerX * .42}px`);
-    picture.style.setProperty('--parallax-y', `${pointerY * .38 + scrollY * .42}px`);
-    azilalWord.style.setProperty('--word-x', `${pointerX * -1.15}px`);
-    azilalWord.style.setProperty('--word-y', `${pointerY * -.75 + scrollY * -1.2}px`);
-    azilalWord.style.setProperty('--word-scale', String(1 + Math.min(Math.abs(scrollY) / 1200, .045)));
+    picture.style.setProperty('--parallax-x', `${pointerX * .62}px`);
+    picture.style.setProperty('--parallax-y', `${pointerY * .48 + scrollProgress * 46}px`);
+    azilalWord.style.setProperty('--word-x', `${pointerX * -1.35}px`);
+    azilalWord.style.setProperty('--word-y', `${pointerY * -.8 - scrollProgress * 72}px`);
+    azilalWord.style.setProperty('--word-scale', String(1 + Math.min(scrollProgress * .075, .075)));
+    heroMotionLayer.style.setProperty('--motion-x', `${pointerX * .24}px`);
+    heroMotionLayer.style.setProperty('--motion-y', `${pointerY * .2 - scrollProgress * 18}px`);
   };
-  const scheduleHeroParallax = () => {
-    if (!frame) frame = requestAnimationFrame(paintHeroParallax);
-  };
+  const scheduleHeroMotion = () => { if (!frame) frame = requestAnimationFrame(paintHeroMotion); };
   if (finePointer) {
     hero.addEventListener('pointermove', e => {
       const b = heroArt.getBoundingClientRect();
-      pointerX = ((e.clientX - b.left) / Math.max(b.width, 1) - .5) * -26;
-      pointerY = ((e.clientY - b.top) / Math.max(b.height, 1) - .5) * -18;
-      scheduleHeroParallax();
+      pointerX = ((e.clientX - b.left) / Math.max(b.width, 1) - .5) * -34;
+      pointerY = ((e.clientY - b.top) / Math.max(b.height, 1) - .5) * -24;
+      scheduleHeroMotion();
     }, { passive: true });
-    hero.addEventListener('pointerleave', () => {
-      pointerX = 0;
-      pointerY = 0;
-      scheduleHeroParallax();
-    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; scheduleHeroMotion(); }, { passive: true });
   }
   const updateHeroScroll = () => {
     const rect = hero.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(rect.height, 1)));
-    scrollY = -progress * 34;
-    scheduleHeroParallax();
+    scrollProgress = Math.max(0, Math.min(1, -rect.top / Math.max(rect.height, 1)));
+    scheduleHeroMotion();
   };
   window.addEventListener('scroll', updateHeroScroll, { passive: true });
   updateHeroScroll();
