@@ -55,10 +55,6 @@ a{color:inherit;text-decoration:none}
 .hero-panel{position:relative;z-index:1;max-width:680px;padding:clamp(28px,5vw,56px);border-radius:24px}
 .eyebrow{margin:0 0 6px;color:var(--orange);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
 h1{margin:10px 0 16px;font-family:var(--display);font-size:clamp(30px,5vw,52px);line-height:1.25;color:var(--forest-dark)}
-.azilal-word{display:inline-block;position:relative;isolation:isolate;padding-inline:.035em;color:var(--orange);transform:perspective(520px) translate3d(var(--azilal-x,0px),var(--azilal-y,0px),0) rotateX(var(--azilal-rx,0deg)) rotateY(var(--azilal-ry,0deg));transform-origin:center;will-change:transform;transition:transform .22s cubic-bezier(.2,.75,.25,1),color .3s ease;text-shadow:0 5px 18px rgba(201,107,56,.16)}
-.azilal-word::after{content:"";position:absolute;z-index:-1;inset:12% -4% 5%;border-radius:.24em;background:linear-gradient(110deg,rgba(229,137,80,.08),rgba(229,137,80,.24),rgba(229,137,80,.06));filter:blur(10px);opacity:.75;transform:scaleX(.78);transition:transform .35s ease,opacity .35s ease}
-.azilal-word.is-reacting::after{transform:scaleX(1.08);opacity:1}
-@media(hover:hover) and (pointer:fine){.azilal-word:hover{color:var(--orange-bright)}}
 
 .hero-copy{margin:0 0 28px;color:var(--ink);font-size:clamp(15px,1.8vw,18px);max-width:52ch}
 @media (max-width:800px) and (orientation:portrait){
@@ -193,7 +189,7 @@ footer{padding:28px var(--gutter);text-align:center;color:var(--muted);font-size
     <div class="hero-panel">
       <p class="eyebrow"><span id="hero-date">مشروع قيد التطوير</span> • جبال أزيلال</p>
       <span class="eyebrow">مشروع للمساعدة على الطريق</span>
-      <h1>طاحت بيك البيكالا فجبال <span class="azilal-word" id="azilal-word">أزيلال</span>؟ مشروع عونة الطريق كيهذف يسهّل عليك طلب المساعدة</h1>
+      <h1>طاحت بيك البيكالا فجبال أزيلال؟ مشروع عونة الطريق كيهذف يسهّل عليك طلب المساعدة</h1>
       <p class="hero-copy">الفكرة هي ربط صاحب الدراجة بالميكانيكي عبر طلب مساعدة ومشاركة الموقع والتواصل المباشر. هاد الصفحة تعريفية فقط، وما كتستقبلش طلبات النجدة حاليا.</p>
       <div class="hero-actions">
         <a class="primary-link" href="#how">اكتشف كيفاش غادي تخدم الخدمة</a>
@@ -464,63 +460,44 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-// Interactive Azilal lettering: pointer tilt on desktop and gentle scroll response everywhere.
-const azilalWord = document.querySelector('#azilal-word');
-const heroSection = document.querySelector('.hero');
-if (azilalWord && heroSection && !reducedMotion) {
-  let azilalFrame = 0;
-  let pointerX = 0;
-  let pointerY = 0;
-  let scrollOffset = 0;
-  let pointerActive = false;
-  const paintAzilal = () => {
-    azilalFrame = 0;
-    const x = pointerActive ? pointerX : 0;
-    const y = pointerActive ? pointerY : 0;
-    azilalWord.style.setProperty('--azilal-x', `${x * 5}px`);
-    azilalWord.style.setProperty('--azilal-y', `${y * 3 - scrollOffset}px`);
-    azilalWord.style.setProperty('--azilal-rx', `${-y * 5}deg`);
-    azilalWord.style.setProperty('--azilal-ry', `${x * 7}deg`);
-    azilalWord.classList.toggle('is-reacting', pointerActive || scrollOffset > 1);
-  };
-  const scheduleAzilal = () => {
-    if (!azilalFrame) azilalFrame = requestAnimationFrame(paintAzilal);
-  };
-  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    heroSection.addEventListener('pointermove', event => {
-      const rect = azilalWord.getBoundingClientRect();
-      pointerX = Math.max(-1, Math.min(1, (event.clientX - (rect.left + rect.width / 2)) / Math.max(rect.width, 1)));
-      pointerY = Math.max(-1, Math.min(1, (event.clientY - (rect.top + rect.height / 2)) / Math.max(rect.height, 1)));
-      pointerActive = true;
-      scheduleAzilal();
-    }, { passive: true });
-    heroSection.addEventListener('pointerleave', () => {
-      pointerActive = false;
-      scheduleAzilal();
-    }, { passive: true });
-  }
-  const updateAzilalScroll = () => {
-    const rect = heroSection.getBoundingClientRect();
-    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(rect.height, 1)));
-    scrollOffset = progress * 9;
-    scheduleAzilal();
-  };
-  window.addEventListener('scroll', updateAzilalScroll, { passive: true });
-  updateAzilalScroll();
-}
-
 const heroArt = document.querySelector('.hero-art');
 const picture = heroArt?.querySelector('picture');
-if (picture && !reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const move = (x, y) => {
-    picture.style.setProperty('--parallax-x', `${x}px`);
-    picture.style.setProperty('--parallax-y', `${y}px`);
+if (picture && !reducedMotion) {
+  const hero = document.querySelector('.hero');
+  let pointerX = 0;
+  let pointerY = 0;
+  let scrollY = 0;
+  let frame = 0;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const paintHeroParallax = () => {
+    frame = 0;
+    picture.style.setProperty('--parallax-x', `${pointerX}px`);
+    picture.style.setProperty('--parallax-y', `${pointerY + scrollY}px`);
   };
-  document.querySelector('.hero').addEventListener('pointermove', e => {
-    const b = heroArt.getBoundingClientRect();
-    move(((e.clientX - b.left) / b.width - .5) * -12, ((e.clientY - b.top) / b.height - .5) * -8);
-  }, { passive: true });
-  document.querySelector('.hero').addEventListener('pointerleave', () => move(0, 0));
+  const scheduleHeroParallax = () => {
+    if (!frame) frame = requestAnimationFrame(paintHeroParallax);
+  };
+  if (finePointer) {
+    hero.addEventListener('pointermove', e => {
+      const b = heroArt.getBoundingClientRect();
+      pointerX = ((e.clientX - b.left) / Math.max(b.width, 1) - .5) * -18;
+      pointerY = ((e.clientY - b.top) / Math.max(b.height, 1) - .5) * -12;
+      scheduleHeroParallax();
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => {
+      pointerX = 0;
+      pointerY = 0;
+      scheduleHeroParallax();
+    }, { passive: true });
+  }
+  const updateHeroScroll = () => {
+    const rect = hero.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(rect.height, 1)));
+    scrollY = -progress * 20;
+    scheduleHeroParallax();
+  };
+  window.addEventListener('scroll', updateHeroScroll, { passive: true });
+  updateHeroScroll();
 }
 
 if (!reducedMotion && 'IntersectionObserver' in window) {
