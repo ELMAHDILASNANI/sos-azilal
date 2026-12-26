@@ -117,10 +117,48 @@ section{padding:80px var(--gutter)}
 .download-actions{justify-content:center}
 footer{padding:28px var(--gutter);text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 .topbar,.hero-panel,.step-card,.service-card,.route-canvas{background:rgba(247,245,238,.3);-webkit-backdrop-filter:blur(8px) saturate(160%);backdrop-filter:blur(8px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 1px 2px 2px rgba(255,255,255,.8),inset -1px -2px 2px rgba(255,255,255,.5),0 12px 32px rgba(24,46,37,.18)}
-.motion-ready [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s var(--ease-out)}
-.motion-ready [data-reveal].is-visible{opacity:1;transform:none}
+/* Premium motion system: compositor-friendly transforms and opacity only. */
+.motion-ready [data-reveal]{
+  opacity:0;
+  transform:translate3d(0,22px,0) scale(.985);
+  transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);
+  transition-delay:var(--reveal-delay,0ms);
+}
+.motion-ready [data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.motion-ready .topbar{animation:nav-arrive .65s var(--ease-out) both}
+.motion-ready .hero-art img{animation:hero-image-arrive 1.5s cubic-bezier(.2,.7,.2,1) both}
+.hero-panel .hero-actions a{transition:transform .24s var(--ease-out),box-shadow .24s ease,background-color .24s ease}
+.primary-link:active,.secondary-link:active,.nav-cta:active{transform:translateY(1px) scale(.985)}
+.nav-cta{transition:background-color .22s ease,transform .22s var(--ease-out),box-shadow .22s ease}
+.mobile-nav summary span{transition:transform .22s ease,opacity .18s ease}
+.mobile-nav[open] summary span:first-child{transform:translateY(7px) rotate(45deg)}
+.mobile-nav[open] summary span:nth-child(2){opacity:0}
+.mobile-nav[open] summary span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav nav{transform-origin:top right;animation:menu-arrive .2s var(--ease-out) both}
+.route-status li{transition:background-color .3s ease,color .3s ease,border-color .3s ease,transform .3s var(--ease-out)}
+.route-status li.is-active{transform:translateY(-2px)}
+.route-canvas.is-in-view .route-road-center{animation:road-dash 3.5s linear infinite}
+.route-hazard{transform-box:fill-box;transform-origin:center;animation:hazard-breathe 2.8s ease-in-out infinite}
+.download-status::before{animation:status-breathe 2.4s ease-in-out infinite}
+@keyframes nav-arrive{from{opacity:0}to{opacity:1}}
+@keyframes hero-image-arrive{from{transform:scale(1.045)}to{transform:scale(1)}}
+@keyframes menu-arrive{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes road-dash{to{stroke-dashoffset:-80}}
+@keyframes hazard-breathe{0%,100%{opacity:1}50%{opacity:.62}}
+@keyframes status-breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.58;transform:scale(.82)}}
+@media (hover:hover) and (pointer:fine){
+  .step-card,.service-card{transition:transform .28s var(--ease-out),box-shadow .28s ease,border-color .28s ease}
+  .step-card:hover,.service-card:hover{transform:translateY(-5px);box-shadow:inset 1px 2px 2px rgba(255,255,255,.8),0 18px 36px rgba(24,46,37,.2);border-color:rgba(229,137,80,.55)}
+  .primary-link:hover,.secondary-link:hover{transform:translateY(-3px)}
+  .primary-link:hover{box-shadow:0 14px 28px rgba(37,61,49,.3)}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,46,37,.18)}
+  .motion-ready [data-reveal].is-visible:hover{transform:translateY(-5px)}
+}
 .page-hidden *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .motion-ready [data-reveal],.motion-ready [data-reveal].is-visible{opacity:1;transform:none}
+}
 </style>
 <header class="topbar" id="header">
   <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال"><span class="brand-mark">SOS</span><span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span></a>
@@ -368,6 +406,7 @@ if (routeMotionReduced) {
   const routeObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       routeVisible = entry.isIntersecting;
+      routeCanvas.classList.toggle('is-in-view', routeVisible);
       if (routeVisible && !routeStarted) {
         routeElapsed = 0;
         routeStarted = true;
@@ -435,13 +474,20 @@ if (picture && !reducedMotion && window.matchMedia('(hover: hover) and (pointer:
 }
 
 if (!reducedMotion && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add('is-visible');
-    observer.unobserve(entry.target);
-  }), { threshold: .12 });
-  document.querySelectorAll('.section-intro, .step-card, .service-card, footer > *').forEach(el => {
+  const revealTargets = document.querySelectorAll(
+    '.hero-panel, .section-intro, .route-canvas, .step-card, .service-card, .download-status, footer > *'
+  );
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+
+  revealTargets.forEach((el, index) => {
     el.dataset.reveal = '';
+    el.style.setProperty('--reveal-delay', `${(index % 4) * 75}ms`);
     observer.observe(el);
   });
   root.classList.add('motion-ready');
