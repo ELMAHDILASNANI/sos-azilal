@@ -54,8 +54,6 @@ a{color:inherit;text-decoration:none}
 .hero-art img{width:100%;height:100%;object-fit:cover}
 .hero-panel{position:relative;z-index:1;max-width:680px;padding:clamp(28px,5vw,56px);border-radius:24px}
 .eyebrow{margin:0 0 6px;color:var(--orange);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,107,56,.6)}70%{box-shadow:0 0 0 10px rgba(201,107,56,0)}100%{box-shadow:0 0 0 0 rgba(201,107,56,0)}}
 h1{margin:10px 0 16px;font-family:var(--display);font-size:clamp(30px,5vw,52px);line-height:1.25;color:var(--forest-dark)}
 .hero-copy{margin:0 0 28px;color:var(--ink);font-size:clamp(15px,1.8vw,18px);max-width:52ch}
 @media (max-width:800px) and (orientation:portrait){
@@ -141,7 +139,7 @@ footer{padding:28px var(--gutter);text-align:center;color:var(--muted);font-size
     </nav>
   </details>
 </header>
-<main id="main-content">
+<main id="main-content" tabindex="-1">
   <section class="hero" id="hero">
     <div class="hero-art" aria-hidden="true">
       <picture>
