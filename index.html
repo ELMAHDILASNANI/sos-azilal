@@ -330,7 +330,9 @@ section{
 .route-status li+li{border-inline-start:1px solid var(--line)}
 .route-status li.is-active{border-color:var(--line);background:rgba(201,125,83,.12);color:var(--forest-dark);transform:none}
 .route-note{position:relative;z-index:1;text-align:right;margin:12px 0 0;max-width:none;font-size:12px}
-.steps,.service-grid{width:min(1248px,100%);margin-inline:auto;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps,.service-grid{width:min(1248px,100%);margin-inline:auto;gap:0}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .step-card,.service-card{
   position:relative;min-height:190px;padding:24px 24px 28px 0;
   border:0;border-top:1px solid var(--line);border-radius:0;
@@ -338,6 +340,7 @@ section{
   -webkit-backdrop-filter:none;backdrop-filter:none;
 }
 .step-card+ .step-card,.service-card:nth-child(even){border-inline-start:1px solid var(--line);padding-inline:24px}
+.service-card:nth-child(odd){padding-inline-end:24px}
 .step-card h3,.service-card h3{font-family:var(--display);font-size:18px;color:var(--forest-dark);line-height:1.6}
 .step-card p,.service-card p{color:var(--muted);font-size:14px;line-height:1.9}
 .step-card::before{display:block;content:"";width:28px;height:2px;margin-bottom:24px;background:var(--orange)}
