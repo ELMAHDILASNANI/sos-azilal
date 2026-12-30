@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
@@ -202,6 +202,189 @@ footer{padding:28px var(--gutter);text-align:center;color:var(--muted);font-size
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .motion-ready [data-reveal],.motion-ready [data-reveal].is-visible{opacity:1;transform:none}
 }
+
+/* === AZILAL identity refresh: High Atlas editorial system === */
+:root{
+  color-scheme:light;
+  --mineral:#e9e8df;
+  --forest:#253d30;
+  --forest-dark:#1c3024;
+  --ink:#1c3024;
+  --muted:#55635a;
+  --paper:#f2f0e8;
+  --line:rgba(37,61,48,.22);
+  --orange:#c97d53;
+  --orange-bright:#d9956e;
+  --display:"Alexandria","IBM Plex Sans Arabic",sans-serif;
+  --body:"IBM Plex Sans Arabic","Noto Sans Arabic",sans-serif;
+  --gutter:clamp(20px,5.8vw,88px);
+  --radius-card:0;
+}
+html{scroll-padding-top:88px}
+body{
+  background:var(--mineral)!important;
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.85;
+}
+.wrap,.section-inner{width:min(1248px,calc(100% - 2 * var(--gutter)));margin-inline:auto}
+.topbar{
+  top:0;right:0;left:0;min-height:76px;padding:10px var(--gutter);
+  border:0;border-bottom:1px solid rgba(37,61,48,.2);border-radius:0;
+  background:rgba(233,232,223,.94)!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.brand-mark{border-radius:0;border-color:var(--orange);color:var(--orange);font-family:var(--display)}
+.brand-name{font-family:var(--display);font-size:19px;color:var(--forest-dark);letter-spacing:-.03em}
+.brand-name small{font-family:var(--body);font-size:11px;color:var(--muted);letter-spacing:.02em}
+.topbar nav{gap:clamp(16px,2.4vw,34px);font-size:13px;color:var(--forest-dark)}
+.nav-cta{border-radius:0;background:var(--forest);padding:10px 18px;letter-spacing:.01em}
+.nav-cta:hover{background:var(--forest-dark)}
+.mobile-nav nav{border:1px solid var(--line);border-radius:0;background:var(--mineral);box-shadow:none}
+.hero{
+  min-height:100svh;
+  padding:clamp(360px,55svh,600px) var(--gutter) clamp(44px,7vh,88px);
+  align-items:end;
+  isolation:isolate;
+}
+.hero-art{position:absolute;inset:0;background:var(--mineral);overflow:hidden}
+.hero-art::before{z-index:3;inset:0;background:linear-gradient(180deg,rgba(20,35,29,.05) 0%,transparent 36%,rgba(233,232,223,.08) 60%,var(--mineral) 100%);mix-blend-mode:normal;animation:none}
+.hero-art::after{display:none}
+.hero-art picture{
+  position:absolute;inset:0;width:100%;height:100%;
+  transform:translate3d(0,var(--parallax-y,0),0);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 54%,rgba(0,0,0,.82) 68%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 54%,rgba(0,0,0,.82) 68%,transparent 100%);
+}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.88) contrast(1.02)}
+.azilal-word{
+  z-index:3;top:clamp(120px,22vh,230px);
+  font-family:"Alexandria",sans-serif;font-size:clamp(90px,17vw,250px);
+  font-weight:300;letter-spacing:.09em;line-height:.9;
+  color:rgba(246,242,222,.08);-webkit-text-stroke:1px rgba(255,250,232,.8);
+  text-shadow:none;mix-blend-mode:screen;opacity:.96;
+  transform:translate3d(calc(-50% + var(--word-x,0px)),var(--word-y,0px),0) scaleX(.94) scale(var(--word-scale,1));
+  animation:none;
+}
+.hero-motion-layer{z-index:4;opacity:.42}
+.mountain-motion-lines{opacity:.38}
+.ridge-trace{stroke:rgba(255,247,225,.48);stroke-width:1}
+.hero-sun-glow{background:radial-gradient(circle,rgba(255,220,166,.2),rgba(255,221,166,.05) 42%,transparent 72%)}
+.hero-mist{opacity:.35}
+.hero-panel{
+  z-index:5;width:min(100%,760px);max-width:760px;justify-self:start;
+  padding:0;border:0;border-radius:0;background:transparent!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+}
+.hero-panel .eyebrow{color:var(--orange);font-size:12px;letter-spacing:.04em;font-weight:700}
+.hero-panel h1{
+  max-width:16ch;margin:12px 0 14px;
+  color:var(--forest-dark);font-family:var(--display);
+  font-size:clamp(30px,4.1vw,56px);font-weight:600;line-height:1.38;
+  text-wrap:balance;
+}
+.hero-copy{max-width:54ch;margin:0 0 24px;color:var(--muted);font-size:16px;line-height:1.9}
+.hero-actions{gap:0;border-top:1px solid var(--line);padding-top:18px}
+.primary-link,.secondary-link{
+  min-height:48px;padding:12px 22px;border-radius:0;
+  font-size:14px;box-shadow:none!important;
+}
+.primary-link{background:var(--forest);color:var(--mineral);border:1px solid var(--forest)}
+.primary-link:hover{background:var(--forest-dark)}
+.secondary-link{background:transparent;color:var(--forest);border:1px solid var(--line)}
+.eyebrow{letter-spacing:.035em}
+section{
+  position:relative;padding:clamp(68px,9vw,120px) var(--gutter);
+  border-top:1px solid var(--line);overflow:hidden;
+}
+.section-intro{width:min(1248px,100%);max-width:1248px;margin:0 auto 42px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:22px;align-items:end}
+.section-intro .eyebrow{grid-column:1/-1;margin-bottom:10px}
+.section-intro h2{grid-column:1/8;max-width:17ch;margin:0;color:var(--forest-dark);font-family:var(--display);font-size:clamp(25px,3.5vw,44px);line-height:1.45}
+.section-intro>p:not(.eyebrow){grid-column:9/-1;margin:0;color:var(--muted);font-size:14px;line-height:1.9}
+.route-canvas{
+  position:relative;width:min(1248px,100%);margin-inline:auto;
+  padding:clamp(12px,2vw,24px) 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  border-radius:0;background:transparent!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;overflow:hidden;
+}
+.route-canvas::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;
+  background:repeating-radial-gradient(ellipse at 78% 28%,transparent 0 22px,rgba(37,61,48,.14) 23px 24px,transparent 25px 43px);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 100%);
+}
+.route-map{position:relative;z-index:1;aspect-ratio:960/330}
+.route-terrain-far{fill:#d9d8ca}
+.route-terrain-near{fill:#c4c8b5}
+.route-ridge{stroke:rgba(37,61,48,.24);stroke-width:1.5}
+.route-road-edge{stroke:var(--forest);stroke-width:27}
+.route-road{stroke:#8c8d78;stroke-width:19}
+.route-road-center{stroke:var(--mineral);stroke-width:2;stroke-dasharray:7 12}
+.route-point{fill:var(--mineral);stroke:var(--orange);stroke-width:4}
+.route-label-bg{fill:var(--mineral);stroke:rgba(37,61,48,.24);rx:0}
+.route-label{fill:var(--forest-dark);font-family:var(--display);font-size:16px}
+.route-label-small{fill:var(--muted);font-family:var(--body)}
+.route-car-body,.tow-truck-body{fill:var(--orange);stroke:var(--forest-dark)}
+.tow-truck-cab{fill:var(--forest)}
+.route-status{position:relative;z-index:1;gap:0;margin-top:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.route-status li{border:0;border-radius:0;background:transparent;min-height:46px}
+.route-status li+li{border-inline-start:1px solid var(--line)}
+.route-status li.is-active{border-color:var(--line);background:rgba(201,125,83,.12);color:var(--forest-dark);transform:none}
+.route-note{position:relative;z-index:1;text-align:right;margin:12px 0 0;max-width:none;font-size:12px}
+.steps,.service-grid{width:min(1248px,100%);margin-inline:auto;gap:0}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.step-card,.service-card{
+  position:relative;min-height:190px;padding:24px 24px 28px 0;
+  border:0;border-top:1px solid var(--line);border-radius:0;
+  background:transparent!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.step-card+ .step-card,.service-card:nth-child(even){border-inline-start:1px solid var(--line);padding-inline:24px}
+.service-card:nth-child(odd){padding-inline-end:24px}
+.step-card h3,.service-card h3{font-family:var(--display);font-size:18px;color:var(--forest-dark);line-height:1.6}
+.step-card p,.service-card p{color:var(--muted);font-size:14px;line-height:1.9}
+.step-card::before{display:block;content:"";width:28px;height:2px;margin-bottom:24px;background:var(--orange)}
+.service-card::before{display:block;content:"";width:28px;height:2px;margin-bottom:24px;background:var(--orange)}
+.download{text-align:right;background:var(--forest);color:var(--mineral)}
+.download .section-intro{color:var(--mineral)}
+.download .section-intro h2{color:var(--mineral)}
+.download .section-intro>p:not(.eyebrow){color:rgba(233,232,223,.72)}
+.download .eyebrow{color:#e4aa86}
+.download-status{border:1px solid rgba(233,232,223,.35);border-radius:0;background:transparent;color:var(--mineral);box-shadow:none}
+.download-status::before{background:var(--orange-bright)}
+.download-actions{width:min(1248px,100%);margin-inline:auto;justify-content:flex-start}
+footer{padding:34px var(--gutter) 42px;background:#1c3024;color:rgba(233,232,223,.72);border:0;text-align:right}
+footer p:first-child{color:var(--mineral);font-family:var(--display);font-weight:600}
+footer p+p{font-size:12px}
+@media(max-width:800px){
+  .hero{min-height:100svh;padding:clamp(330px,83vw,490px) var(--gutter) 46px}
+  .hero-art picture{height:100%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%)}
+  .hero-art img{object-position:52% top}
+  .azilal-word{top:clamp(125px,26vw,220px);font-size:clamp(64px,16vw,124px);letter-spacing:.055em;-webkit-text-stroke:.8px rgba(255,250,232,.82)}
+  .hero-panel{width:100%;padding:0}
+  .hero-panel h1{font-size:clamp(28px,7.6vw,40px);max-width:19ch}
+  .hero-copy{font-size:15px}
+  .section-intro{display:block;margin-bottom:30px}
+  .section-intro h2{max-width:18ch}
+  .section-intro>p:not(.eyebrow){margin-top:12px}
+  .steps,.service-grid{grid-template-columns:1fr}
+  .step-card,.service-card,.step-card+.step-card,.service-card:nth-child(even){min-height:0;padding:22px 0;border-inline-start:0}
+  .route-status{grid-template-columns:1fr}
+  .route-status li+li{border-inline-start:0;border-top:1px solid var(--line)}
+  .download{text-align:right}
+}
+@media(max-width:420px){
+  .brand-name{font-size:15px}
+  .brand-name small{font-size:10px}
+  .hero{padding-top:clamp(310px,88vw,390px)}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .primary-link,.secondary-link{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art picture,.hero-motion-layer,.azilal-word{transform:none!important;animation:none!important}
+  .hero-art::before{animation:none!important}
+}
+
 </style>
 <header class="topbar" id="header">
   <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال"><span class="brand-mark">SOS</span><span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span></a>
@@ -250,8 +433,7 @@ footer{padding:28px var(--gutter);text-align:center;color:var(--muted);font-size
       </div>
     </div>
     <div class="hero-panel">
-      <p class="eyebrow"><span id="hero-date">مشروع قيد التطوير</span> • جبال أزيلال</p>
-      <span class="eyebrow">مشروع للمساعدة على الطريق</span>
+      <span class="eyebrow">عونة الطريق • الأطلس الكبير • أزيلال</span>
       <h1>طاحت بيك البيكالا فجبال أزيلال؟ مشروع عونة الطريق كيهذف يسهّل عليك طلب المساعدة</h1>
       <p class="hero-copy">الفكرة هي ربط صاحب الدراجة بالميكانيكي عبر طلب مساعدة ومشاركة الموقع والتواصل المباشر. هاد الصفحة تعريفية فقط، وما كتستقبلش طلبات النجدة حاليا.</p>
       <div class="hero-actions">
@@ -378,31 +560,8 @@ footer{padding:28px var(--gutter);text-align:center;color:var(--muted);font-size
 </main>
 <footer><p>عونة الطريق — أزيلال</p><p>نسخة تعريفية بالمشروع؛ لا ترسل طلبات النجدة ولا توفر تتبعا مباشرا حاليا.</p></footer>
 <script>
-function liquidGlass(el, options = {}) {
-  // Lightweight CSS glass: avoid per-pixel canvas generation on mobile devices.
-  const blur = Number.isFinite(options.blur) ? options.blur : 8;
-  el.style.backdropFilter = `blur(${blur}px) saturate(1.3)`;
-  el.style.webkitBackdropFilter = `blur(${blur}px) saturate(1.3)`;
-  if (options.tint) el.style.backgroundColor = options.tint;
-}
-
 document.querySelectorAll('.hero-art source').forEach(s =>
   s.setAttribute('srcset', s.getAttribute('srcset').replaceAll(' ', '%20')));
-
-const style = document.createElement('style');
-style.textContent = `body{background:
-  radial-gradient(circle at 15% 30%, rgba(229,137,80,.45), transparent 28%),
-  radial-gradient(circle at 85% 55%, rgba(81,103,81,.5), transparent 32%),
-  radial-gradient(circle at 30% 80%, rgba(95,151,189,.45), transparent 30%),
-  var(--mineral)}`;
-document.head.append(style);
-
-const glass = (selector, options) =>
-  document.querySelectorAll(selector).forEach(el => liquidGlass(el, options));
-glass('.topbar', { bevel: 18, strength: 30, tint: 'rgba(247,245,238,.3)' });
-glass('.hero-panel', { bevel: 45, strength: 60, blur: 3, tint: 'rgba(247,245,238,.4)' });
-glass('.step-card, .service-card', { bevel: 24, strength: 36, tint: 'rgba(247,245,238,.35)' });
-glass('.route-canvas', { bevel: 36, strength: 55 });
 
 const routeSection = document.querySelector('.route');
 const routeCanvas = document.querySelector('#route-canvas');
@@ -503,15 +662,6 @@ window.addEventListener('scroll', () => {
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const moroccanDate = new Intl.DateTimeFormat('ar-MA-u-nu-latn', {
-  timeZone: 'Africa/Casablanca',
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long'
-}).formatToParts(new Date());
-const datePart = (type) => moroccanDate.find(part => part.type === type)?.value;
-document.querySelector('#hero-date').textContent =
-  `${datePart('weekday')} ${datePart('day')} ${datePart('month')}`;
 document.addEventListener('visibilitychange', () => {
   root.classList.toggle('page-hidden', document.hidden);
   routeLastFrame = 0;
