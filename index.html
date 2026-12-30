@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
@@ -297,12 +297,12 @@ section{
   position:relative;padding:clamp(68px,9vw,120px) var(--gutter);
   border-top:1px solid var(--line);overflow:hidden;
 }
-.section-intro{max-width:1248px;margin:0 auto 42px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:22px;align-items:end}
+.section-intro{width:min(1248px,100%);max-width:1248px;margin:0 auto 42px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:22px;align-items:end}
 .section-intro .eyebrow{grid-column:1/-1;margin-bottom:10px}
 .section-intro h2{grid-column:1/8;max-width:17ch;margin:0;color:var(--forest-dark);font-family:var(--display);font-size:clamp(25px,3.5vw,44px);line-height:1.45}
 .section-intro>p:not(.eyebrow){grid-column:9/-1;margin:0;color:var(--muted);font-size:14px;line-height:1.9}
 .route-canvas{
-  position:relative;width:min(1248px,calc(100% - 2 * var(--gutter)));margin-inline:auto;
+  position:relative;width:min(1248px,100%);margin-inline:auto;
   padding:clamp(12px,2vw,24px) 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   border-radius:0;background:transparent!important;box-shadow:none!important;
   -webkit-backdrop-filter:none;backdrop-filter:none;overflow:hidden;
@@ -330,7 +330,7 @@ section{
 .route-status li+li{border-inline-start:1px solid var(--line)}
 .route-status li.is-active{border-color:var(--line);background:rgba(201,125,83,.12);color:var(--forest-dark);transform:none}
 .route-note{position:relative;z-index:1;text-align:right;margin:12px 0 0;max-width:none;font-size:12px}
-.steps,.service-grid{width:min(1248px,calc(100% - 2 * var(--gutter)));margin-inline:auto;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps,.service-grid{width:min(1248px,100%);margin-inline:auto;gap:0;grid-template-columns:repeat(3,minmax(0,1fr))}
 .step-card,.service-card{
   position:relative;min-height:190px;padding:24px 24px 28px 0;
   border:0;border-top:1px solid var(--line);border-radius:0;
@@ -349,7 +349,7 @@ section{
 .download .eyebrow{color:#e4aa86}
 .download-status{border:1px solid rgba(233,232,223,.35);border-radius:0;background:transparent;color:var(--mineral);box-shadow:none}
 .download-status::before{background:var(--orange-bright)}
-.download-actions{width:min(1248px,calc(100% - 2 * var(--gutter)));margin-inline:auto;justify-content:flex-start}
+.download-actions{width:min(1248px,100%);margin-inline:auto;justify-content:flex-start}
 footer{padding:34px var(--gutter) 42px;background:#1c3024;color:rgba(233,232,223,.72);border:0;text-align:right}
 footer p:first-child{color:var(--mineral);font-family:var(--display);font-weight:600}
 footer p+p{font-size:12px}
