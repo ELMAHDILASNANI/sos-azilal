@@ -430,6 +430,70 @@ footer p+p{font-size:12px}
  .hero-animated-landscape .sun-halo,.hero-animated-landscape .cloud,.hero-animated-landscape .bird-wing,.hero-animated-landscape .ridge-line,.hero-animated-landscape .hero-road-dash,.hero-animated-landscape .bike-wheel,.hero-animated-landscape .rider-body{animation:none!important}
 }
 
+
+/* Mobile hero legibility and AZILAL placement fix */
+@media (max-width:800px) and (orientation:portrait){
+  .azilal-word{
+    top:clamp(145px,36vw,190px)!important;
+    left:50%!important;
+    width:max-content;
+    max-width:100%;
+    font-size:clamp(76px,25vw,112px)!important;
+    letter-spacing:.015em!important;
+    line-height:.88!important;
+    -webkit-text-stroke:1.5px rgba(255,248,224,.92)!important;
+    color:rgba(255,250,232,.2)!important;
+    opacity:.98!important;
+    transform:translate3d(-50%,calc(-50% + var(--word-y,0px)),0) scaleX(.68) scaleY(1.08)!important;
+    text-shadow:0 5px 22px rgba(12,35,40,.42),0 0 20px rgba(255,226,172,.22)!important;
+  }
+  .hero{
+    padding-top:clamp(310px,88vw,390px)!important;
+    padding-bottom:48px!important;
+  }
+  .hero-panel{
+    position:relative;
+    z-index:6;
+    width:100%!important;
+    max-width:620px;
+    padding:22px 18px 20px!important;
+    border:1px solid rgba(37,61,49,.18)!important;
+    border-radius:18px!important;
+    background:rgba(247,245,238,.94)!important;
+    color:var(--forest-dark)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(125%)!important;
+    backdrop-filter:blur(14px) saturate(125%)!important;
+    box-shadow:0 10px 28px rgba(24,46,37,.14)!important;
+  }
+  .hero-panel .eyebrow{color:#98502d;margin-bottom:8px}
+  .hero-panel h1{
+    margin:8px 0 12px!important;
+    color:var(--forest-dark)!important;
+    font-size:clamp(25px,7.2vw,34px)!important;
+    line-height:1.42!important;
+    max-width:none!important;
+    text-wrap:balance;
+  }
+  .hero-panel .hero-copy{
+    margin:0 0 18px!important;
+    max-width:none!important;
+    color:#34483c!important;
+    font-size:15px!important;
+    line-height:1.85!important;
+    opacity:1!important;
+  }
+  .hero-actions{gap:10px!important}
+  .hero-actions a{min-height:48px}
+}
+@media(max-width:380px){
+  .hero-panel{padding:19px 15px 17px!important}
+  .hero-panel h1{font-size:25px!important;line-height:1.45!important}
+  .hero-panel .hero-copy{font-size:14px!important;line-height:1.8!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .azilal-word{transform:translate3d(-50%,-50%,0) scaleX(.68) scaleY(1.08)!important}
+}
+
 </style>
 <header class="topbar" id="header">
   <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال"><span class="brand-mark">SOS</span><span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span></a>
