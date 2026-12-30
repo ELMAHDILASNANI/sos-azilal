@@ -15,6 +15,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
+<div class="hero-curtain" aria-hidden="true"><span>SOS</span></div>
 <style>
 :root{color-scheme:light;--mineral:#e9e8df;--forest:#253d31;--forest-dark:#182e25;--ink:#23342d;--muted:#59685e;--paper:#f7f5ee;--line:rgba(43,61,48,.18);--orange:#c96b38;--orange-bright:#e58950;--display:"Noto Sans Arabic","IBM Plex Sans Arabic",sans-serif;--body:"IBM Plex Sans Arabic","Noto Sans Arabic",sans-serif;--gutter:clamp(22px,7vw,112px);--radius-card:16px;--ease-out:cubic-bezier(.2,.75,.25,1);--motion-fast:180ms;--motion-medium:420ms}
 *{box-sizing:border-box}
@@ -385,6 +386,50 @@ footer p+p{font-size:12px}
   .hero-art::before{animation:none!important}
 }
 
+
+/* Cinematic High Atlas animation, adapted from the supplied motion reference. */
+.hero-curtain{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#1c3024;color:#e9e8df;font:600 clamp(38px,8vw,76px)/1 "Alexandria",sans-serif;pointer-events:none;animation:atlas-curtain-out .9s .55s cubic-bezier(.8,0,.2,1) forwards}
+.hero-curtain span{display:inline-block;letter-spacing:.16em;animation:atlas-curtain-word .55s ease both}
+@keyframes atlas-curtain-word{from{opacity:0;transform:translateY(28px);letter-spacing:.3em}to{opacity:1;transform:translateY(0);letter-spacing:.16em}}
+@keyframes atlas-curtain-out{to{transform:translateY(-101%);visibility:hidden}}
+.azilal-word{display:flex;gap:.015em;align-items:center;justify-content:center;direction:ltr;white-space:nowrap}
+.azilal-word span{display:inline-block;opacity:0;animation:atlas-letter-rise .95s cubic-bezier(.2,.85,.2,1) calc(.75s + var(--letter)*95ms) both,atlas-letter-float 4.4s ease-in-out calc(1.9s + var(--letter)*120ms) infinite}
+@keyframes atlas-letter-rise{from{opacity:0;transform:translateY(95px) scale(.78,1.2)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes atlas-letter-float{50%{transform:translateY(-7px)}}
+.hero-animated-landscape{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:.9}
+.hero-animated-landscape .sun-halo{transform-box:fill-box;transform-origin:center;animation:atlas-sun-pulse 5.5s ease-in-out infinite}
+.hero-animated-landscape .cloud{animation:atlas-cloud-drift 42s linear infinite}
+.hero-animated-landscape .cloud.slow{animation-duration:58s;animation-direction:reverse}
+.hero-animated-landscape .bird-wing{transform-box:fill-box;transform-origin:center;animation:atlas-bird-flap .72s ease-in-out infinite}
+.hero-animated-landscape .ridge-line{fill:none;stroke:rgba(255,247,225,.48);stroke-width:1.3;stroke-dasharray:4 13;vector-effect:non-scaling-stroke;animation:atlas-ridge-flow 44s linear infinite}
+.hero-animated-landscape .ridge-line:nth-of-type(2){animation-duration:57s;animation-direction:reverse;opacity:.65}
+.hero-animated-landscape .ridge-line:nth-of-type(3){animation-duration:64s;opacity:.48}
+.hero-animated-landscape .hero-road{fill:none;stroke:#c9ad83;stroke-width:23;stroke-linecap:round;stroke-linejoin:round;opacity:.82}
+.hero-animated-landscape .hero-road-edge{fill:none;stroke:rgba(28,48,36,.68);stroke-width:29;stroke-linecap:round;stroke-linejoin:round}
+.hero-animated-landscape .hero-road-dash{fill:none;stroke:#f7f0df;stroke-width:2;stroke-dasharray:12 16;stroke-linecap:round;animation:atlas-road-flow 1.5s linear infinite}
+.hero-animated-landscape .assist-van{filter:drop-shadow(0 5px 5px rgba(15,31,25,.3))}
+.hero-animated-landscape .bike-wheel{transform-box:fill-box;transform-origin:center;animation:atlas-wheel-spin 1.2s linear infinite}
+.hero-animated-landscape .rider-body{transform-box:fill-box;transform-origin:center;animation:atlas-rider-bob .7s ease-in-out infinite alternate}
+@keyframes atlas-sun-pulse{0%,100%{transform:scale(.94);opacity:.68}50%{transform:scale(1.08);opacity:1}}
+@keyframes atlas-cloud-drift{from{transform:translateX(-240px)}to{transform:translateX(1740px)}}
+@keyframes atlas-bird-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.35)}}
+@keyframes atlas-ridge-flow{to{stroke-dashoffset:-420}}
+@keyframes atlas-road-flow{to{stroke-dashoffset:-56}}
+@keyframes atlas-wheel-spin{to{transform:rotate(360deg)}}
+@keyframes atlas-rider-bob{to{transform:translateY(-3px)}}
+@media(max-width:800px){
+ .hero-curtain{font-size:48px}
+ .hero-animated-landscape{opacity:.72}
+ .hero-animated-landscape .hero-road-edge{stroke-width:24}
+ .hero-animated-landscape .hero-road{stroke-width:19}
+ .azilal-word span{animation-duration:.8s,4.8s}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-curtain{display:none}
+ .azilal-word span{opacity:1;animation:none}
+ .hero-animated-landscape .sun-halo,.hero-animated-landscape .cloud,.hero-animated-landscape .bird-wing,.hero-animated-landscape .ridge-line,.hero-animated-landscape .hero-road-dash,.hero-animated-landscape .bike-wheel,.hero-animated-landscape .rider-body{animation:none!important}
+}
+
 </style>
 <header class="topbar" id="header">
   <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال"><span class="brand-mark">SOS</span><span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span></a>
@@ -406,11 +451,53 @@ footer p+p{font-size:12px}
 <main id="main-content" tabindex="-1">
   <section class="hero" id="hero">
     <div class="hero-art" aria-hidden="true">
-      <span class="azilal-word">AZILAL</span>
+      <span class="azilal-word" aria-label="Azilal"><span style="--letter:0">A</span><span style="--letter:1">Z</span><span style="--letter:2">I</span><span style="--letter:3">L</span><span style="--letter:4">A</span><span style="--letter:5">L</span></span>
       <picture>
         <source media="(max-width: 800px) and (orientation: portrait), (max-aspect-ratio: 4/5)" srcset="bg/Azilal_%20Atlas%20Mountains%20and%20Waterfalls%20mobile%20mode.png">
         <img src="bg/Azilal Valley at Golden Hour computer mode.png" alt="" fetchpriority="high" onerror="this.style.display='none'">
       </picture>
+
+      <svg class="hero-animated-landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="atlasSun"><stop offset="0" stop-color="#fff1c9" stop-opacity=".95"/><stop offset=".42" stop-color="#ffdba0" stop-opacity=".42"/><stop offset="1" stop-color="#ffdba0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="atlasRidgeFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c5c9b4" stop-opacity=".34"/><stop offset="1" stop-color="#68775e" stop-opacity=".56"/></linearGradient>
+          <linearGradient id="atlasRidgeNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e6248" stop-opacity=".52"/><stop offset="1" stop-color="#1c3024" stop-opacity=".7"/></linearGradient>
+          <path id="hero-road-path" d="M-100 850 C170 710 350 800 560 720 S900 670 1030 590 S1290 540 1710 430"/>
+        </defs>
+        <g class="sun-halo"><circle cx="1230" cy="190" r="190" fill="url(#atlasSun)"/><circle cx="1230" cy="190" r="63" fill="#ffe8b5" opacity=".74"/></g>
+        <g class="cloud" opacity=".55" fill="#fff5df"><path d="M0 180q8-34 48-28 24-42 70-14 42-13 55 26 39-4 49 23H0Z"/></g>
+        <g class="cloud slow" opacity=".38" fill="#fff5df"><path d="M0 285q8-26 40-22 20-32 58-11 34-10 46 20 30-3 39 18H0Z"/></g>
+        <g fill="none" stroke="#283d34" stroke-width="3" stroke-linecap="round">
+          <g transform="translate(250 220)"><path class="bird-wing" d="M-22 0q11-14 22 0q11-14 22 0"/></g>
+          <g transform="translate(320 180) scale(.7)"><path class="bird-wing" d="M-22 0q11-14 22 0q11-14 22 0"/></g>
+          <g transform="translate(385 235) scale(.55)"><path class="bird-wing" d="M-22 0q11-14 22 0q11-14 22 0"/></g>
+        </g>
+        <path d="M0 570 150 450 250 500 410 340 535 465 680 355 820 480 980 325 1120 450 1270 330 1450 470 1600 390V900H0Z" fill="url(#atlasRidgeFar)"/>
+        <path d="m390 358 20-18 24 22-22-8-12 13Zm570-15 20-18 24 22-22-8-12 13Zm310 2 18-15 22 18-20-6-11 11Z" fill="#fff0d4" opacity=".7"/>
+        <path d="M0 680 160 555 300 635 470 505 620 640 790 535 950 665 1110 515 1270 645 1450 540 1600 650V900H0Z" fill="url(#atlasRidgeNear)"/>
+        <path class="ridge-line" d="M-40 610Q180 500 350 590T720 550T1080 545T1640 490"/>
+        <path class="ridge-line" d="M-40 675Q180 565 350 655T720 615T1080 610T1640 555"/>
+        <path class="ridge-line" d="M-40 740Q180 630 350 720T720 680T1080 675T1640 620"/>
+        <path class="hero-road-edge" d="M-100 850 C170 710 350 800 560 720 S900 670 1030 590 S1290 540 1710 430"/>
+        <path class="hero-road" d="M-100 850 C170 710 350 800 560 720 S900 670 1030 590 S1290 540 1710 430"/>
+        <path class="hero-road-dash" d="M-100 850 C170 710 350 800 560 720 S900 670 1030 590 S1290 540 1710 430"/>
+        <g transform="translate(370 785)" stroke="#1c3024" stroke-width="6" stroke-linecap="round" fill="none">
+          <circle class="bike-wheel" cx="-34" cy="0" r="21"/><circle class="bike-wheel" cx="35" cy="0" r="21"/>
+          <path d="M-34 0-10-38 12 0H-34L-10-38 35 0 12 0M-10-38l-4-18h-17M12 0l20-38"/>
+          <g class="rider-body"><circle cx="-7" cy="-76" r="12" fill="#1c3024"/><path d="M-7-63-19-37 5-25 14-47M-18-38l-19-18M-18-38l10 29M5-25l20 25" /></g>
+        </g>
+        <g class="assist-van">
+          <animateMotion dur="15s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.82;1" calcMode="linear"><mpath href="#hero-road-path"/></animateMotion>
+          <g transform="translate(0 -17)">
+            <rect x="-38" y="-18" width="49" height="28" rx="3" fill="#c97d53" stroke="#1c3024" stroke-width="3"/>
+            <path d="M11-12h19l13 13v9H11Z" fill="#253d30" stroke="#1c3024" stroke-width="3"/>
+            <path d="M15-8h12l9 9H15Z" fill="#e9e8df"/>
+            <circle cx="-23" cy="13" r="9" fill="#1c3024"/><circle cx="27" cy="13" r="9" fill="#1c3024"/>
+            <circle cx="-23" cy="13" r="3" fill="#e9e8df"/><circle cx="27" cy="13" r="3" fill="#e9e8df"/>
+            <circle cx="-11" cy="-23" r="4" fill="#f4c76e"><animate attributeName="opacity" values="1;.25;1" dur=".7s" repeatCount="indefinite"/></circle>
+          </g>
+        </g>
+      </svg>
       <div class="hero-motion-layer" aria-hidden="true">
         <span class="hero-sun-glow"></span>
         <span class="hero-mist hero-mist-one"></span>
