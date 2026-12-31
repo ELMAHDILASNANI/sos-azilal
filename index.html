@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
@@ -590,11 +590,11 @@ footer p+p{font-size:12px}
 
 
 
-/* AZILAL wordmark — matched desktop/mobile layers, with intentional card overlap. */
+/* AZILAL lock-screen wordmark: oversized, tall letterforms with shared layer geometry. */
 .hero-art .azilal-word,
 .azilal-word-front{
   position:absolute;
-  top:clamp(180px,24vh,250px);
+  top:clamp(135px,17vh,225px);
   left:0;
   width:100%;
   max-width:none;
@@ -604,20 +604,20 @@ footer p+p{font-size:12px}
   gap:0;
   direction:ltr;
   white-space:nowrap;
-  font-family:"Alexandria",Arial,sans-serif;
-  font-size:clamp(130px,17vw,270px);
-  font-weight:600;
-  letter-spacing:-.045em;
-  line-height:.86;
+  font-family:"Anton",Impact,sans-serif;
+  font-size:clamp(190px,24vw,410px);
+  font-weight:400;
+  letter-spacing:0;
+  line-height:.72;
   transform:none!important;
   animation:none!important;
   will-change:auto;
 }
 .hero-art .azilal-word{
   z-index:3;
-  color:rgba(246,242,222,.08);
-  -webkit-text-stroke:1.2px rgba(255,250,232,.78);
-  text-shadow:0 4px 18px rgba(15,34,31,.18);
+  color:rgba(246,242,222,.07);
+  -webkit-text-stroke:1.5px rgba(255,250,232,.8);
+  text-shadow:0 7px 28px rgba(15,34,31,.2);
   opacity:1;
   mix-blend-mode:screen;
 }
@@ -626,8 +626,8 @@ footer p+p{font-size:12px}
   pointer-events:none;
   user-select:none;
   color:rgba(255,250,232,.72);
-  -webkit-text-stroke:1.25px rgba(255,250,232,.92);
-  text-shadow:0 4px 18px rgba(15,34,31,.24);
+  -webkit-text-stroke:1.5px rgba(255,250,232,.94);
+  text-shadow:0 7px 28px rgba(15,34,31,.25);
   mix-blend-mode:screen;
 }
 .hero-art .azilal-word span,
@@ -638,23 +638,28 @@ footer p+p{font-size:12px}
   text-align:center;
   opacity:1!important;
   animation:none!important;
-  transform:none!important;
+  transform:scaleY(1.48)!important;
+  transform-origin:center center;
 }
-/* A, I and the second A cross in front; the other letters stay behind the card. */
+/* A, I and the second A cross in front; the other letters remain behind the card. */
 .azilal-word-front span:nth-child(even){visibility:hidden}
 @media(max-width:800px){
   .hero-art .azilal-word,
   .azilal-word-front{
-    top:clamp(255px,72vw,360px);
-    font-size:clamp(58px,18vw,116px);
-    letter-spacing:-.035em;
-    line-height:.9;
-    -webkit-text-stroke:1.05px rgba(255,250,232,.9);
+    top:clamp(225px,57vw,325px);
+    font-size:clamp(125px,24vw,195px);
+    letter-spacing:0;
+    line-height:.76;
+    -webkit-text-stroke:1.15px rgba(255,250,232,.92);
   }
+  .hero-art .azilal-word span,
+  .azilal-word-front span{transform:scaleY(1.38)!important}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-art .azilal-word,
   .azilal-word-front{animation:none!important;transform:none!important}
+  .hero-art .azilal-word span,
+  .azilal-word-front span{transform:scaleY(1.48)!important}
 }
 </style>
 <header class="topbar" id="header">
