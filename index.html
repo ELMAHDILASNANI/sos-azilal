@@ -494,6 +494,100 @@ footer p+p{font-size:12px}
   .azilal-word{transform:translate3d(-50%,-50%,0) scaleX(.68) scaleY(1.08)!important}
 }
 
+
+/* Final hero layout + rendering performance pass */
+.hero-curtain{display:none!important}
+.hero{
+  min-height:100svh;
+  min-height:100dvh;
+  padding:clamp(290px,44svh,470px) var(--gutter) clamp(52px,8vh,88px)!important;
+  align-items:end!important;
+}
+.hero-art{overflow:hidden;contain:paint}
+.hero-art picture{will-change:auto!important;transform:none!important}
+.hero-art img{object-position:center 42%;filter:saturate(.9) contrast(1.01)}
+.azilal-word{
+  top:clamp(92px,17vh,176px)!important;
+  left:50%!important;
+  width:max-content;
+  max-width:96%;
+  font-size:clamp(78px,13vw,190px)!important;
+  letter-spacing:.035em!important;
+  line-height:.9!important;
+  transform:translate3d(-50%,0,0)!important;
+  animation:none!important;
+  will-change:auto!important;
+  opacity:.88!important;
+  -webkit-text-stroke:1.3px rgba(255,250,232,.84)!important;
+  text-shadow:0 4px 18px rgba(15,34,31,.22)!important;
+}
+.azilal-word span{animation:none!important;opacity:1!important;transform:none!important}
+.hero-motion-layer{display:none!important;transform:none!important;will-change:auto!important}
+.hero-animated-landscape{opacity:.2!important}
+.hero-animated-landscape *{animation:none!important;transition:none!important}
+.hero-panel{
+  position:relative;z-index:8;
+  width:min(100%,790px)!important;max-width:790px!important;
+  padding:clamp(22px,3vw,34px)!important;
+  border:1px solid rgba(247,245,238,.42)!important;
+  border-radius:16px!important;
+  background:rgba(247,245,238,.22)!important;
+  color:var(--forest-dark)!important;
+  -webkit-backdrop-filter:blur(2px) saturate(110%)!important;
+  backdrop-filter:blur(2px) saturate(110%)!important;
+  box-shadow:0 6px 22px rgba(24,46,37,.07)!important;
+}
+.hero-panel .eyebrow{color:#98502d!important}
+.hero-panel h1{max-width:19ch!important;color:var(--forest-dark)!important;text-wrap:balance}
+.hero-copy{color:#34483c!important}
+.hero-actions{gap:12px!important}
+@media(min-width:801px){
+  .hero{padding-top:clamp(300px,43svh,440px)!important;padding-bottom:70px!important}
+  .hero-panel{justify-self:start!important;margin-inline-start:clamp(0px,2vw,28px)}
+  .hero-panel h1{font-size:clamp(32px,3.2vw,46px)!important;line-height:1.3!important}
+  .hero-copy{max-width:58ch!important;font-size:16px!important;line-height:1.8!important}
+  .hero-art picture{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,rgba(0,0,0,.82) 86%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 72%,rgba(0,0,0,.82) 86%,transparent 100%)!important}
+}
+@media(max-width:800px){
+  .hero{
+    min-height:100svh;min-height:100dvh;
+    padding:clamp(310px,82vw,410px) var(--gutter) 42px!important;
+    align-items:start!important;
+  }
+  .azilal-word{
+    top:clamp(116px,29vw,174px)!important;
+    font-size:clamp(76px,22vw,112px)!important;
+    letter-spacing:.005em!important;
+    -webkit-text-stroke:1.3px rgba(255,250,232,.9)!important;
+    transform:translate3d(-50%,0,0) scaleX(.78)!important;
+  }
+  .hero-art picture{height:100%!important;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.65) 78%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.65) 78%,transparent 100%)!important}
+  .hero-panel{
+    width:100%!important;max-width:620px!important;justify-self:center!important;
+    padding:20px 18px!important;
+    border:1px solid rgba(247,245,238,.48)!important;
+    border-radius:16px!important;
+    background:rgba(247,245,238,.22)!important;
+    -webkit-backdrop-filter:blur(2px) saturate(110%)!important;
+    backdrop-filter:blur(2px) saturate(110%)!important;
+    box-shadow:0 4px 14px rgba(24,46,37,.06)!important;
+  }
+  .hero-panel h1{font-size:clamp(26px,7vw,36px)!important;line-height:1.38!important;max-width:none!important}
+  .hero-copy{font-size:15px!important;line-height:1.8!important}
+  .hero-actions{gap:9px!important}
+}
+@media(max-width:420px){
+  .hero{padding-top:clamp(300px,86vw,370px)!important}
+  .hero-panel{padding:18px 15px!important}
+  .hero-panel h1{font-size:clamp(25px,7.2vw,30px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-curtain,.hero-motion-layer{display:none!important}
+  .hero-animated-landscape *,.azilal-word span{animation:none!important}
+}
+/* Defer below-the-fold rendering so the first viewport becomes responsive sooner. */
+#route,#how,#features,#download,footer{content-visibility:auto;contain-intrinsic-size:auto 720px}
+
 </style>
 <header class="topbar" id="header">
   <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال"><span class="brand-mark">SOS</span><span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span></a>
