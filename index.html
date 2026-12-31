@@ -686,6 +686,7 @@ footer p+p{font-size:12px}
         <a class="secondary-link" href="#download">شوف حالة التطبيق</a>
       </div>
     </div>
+    <span class="azilal-word-front" aria-hidden="true"><span>A</span><span>Z</span><span>I</span><span>L</span><span>A</span><span>L</span></span>
   </section>
   <section class="route" id="route" aria-label="تصور توضيحي لمسار المساعدة">
     <div class="section-intro">
@@ -983,3 +984,53 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
 </script>
 </body>
 </html>
+
+
+/* AZILAL lock-screen typography: wide, layered, and integrated with the hero card. */
+.hero-art .azilal-word{
+  z-index:3!important;
+  top:clamp(210px,31vh,350px)!important;
+  left:50%!important;
+  width:100%!important;
+  max-width:none!important;
+  justify-content:center!important;
+  gap:0!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(112px,21vw,320px)!important;
+  font-weight:800!important;
+  letter-spacing:-.055em!important;
+  line-height:.82!important;
+  color:rgba(247,244,226,.13)!important;
+  -webkit-text-stroke:1.6px rgba(255,249,230,.72)!important;
+  text-shadow:0 8px 30px rgba(10,28,27,.3)!important;
+  opacity:1!important;
+  transform:translate3d(-50%,0,0)!important;
+  mix-blend-mode:screen!important;
+}
+.hero-art .azilal-word span{animation:none!important;opacity:1!important;transform:none!important}
+.azilal-word-front{
+  position:absolute;z-index:9;top:clamp(210px,31vh,350px);left:50%;
+  display:flex;width:100%;justify-content:center;gap:0;direction:ltr;white-space:nowrap;
+  pointer-events:none;user-select:none;
+  font-family:Arial,Helvetica,sans-serif;font-size:clamp(112px,21vw,320px);
+  font-weight:800;letter-spacing:-.055em;line-height:.82;
+  color:rgba(255,250,232,.72);-webkit-text-stroke:1.6px rgba(255,250,232,.92);
+  text-shadow:0 5px 20px rgba(10,28,27,.28);mix-blend-mode:screen;
+  transform:translate3d(-50%,0,0);
+}
+.azilal-word-front span{display:inline-block;flex:0 0 auto}
+.azilal-word-front span:nth-child(even){visibility:hidden}
+@media(max-width:800px){
+  .hero-art .azilal-word,.azilal-word-front{
+    top:clamp(250px,59vw,365px)!important;
+    font-size:clamp(104px,24vw,156px)!important;
+    letter-spacing:-.06em!important;
+    -webkit-text-stroke:1.25px rgba(255,249,230,.88)!important;
+  }
+}
+@media(max-width:420px){
+  .hero-art .azilal-word,.azilal-word-front{font-size:clamp(98px,24.5vw,124px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art .azilal-word,.azilal-word-front{animation:none!important;transform:translate3d(-50%,0,0)!important}
+}
