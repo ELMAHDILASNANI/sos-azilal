@@ -496,7 +496,15 @@ footer p+p{font-size:12px}
 
 
 /* Final hero layout + rendering performance pass */
-.hero-curtain{display:none!important}
+.hero-curtain{
+  display:grid!important;
+  animation:atlas-curtain-out .9s .55s cubic-bezier(.8,0,.2,1) forwards!important;
+}
+.hero-curtain span{animation:atlas-curtain-word .55s ease both!important}
+@media(prefers-reduced-motion:reduce){
+  .hero-curtain{display:none!important;animation:none!important}
+  .hero-curtain span{animation:none!important}
+}
 .hero{
   min-height:100svh;
   min-height:100dvh;
