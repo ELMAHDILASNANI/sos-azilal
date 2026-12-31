@@ -54,9 +54,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 .mobile-nav[open] summary span:first-child{transform:translateY(7px) rotate(45deg)}
 .mobile-nav[open] summary span:nth-child(2){opacity:0}
 .mobile-nav[open] summary span:last-child{transform:translateY(-7px) rotate(-45deg)}
-.mobile-nav nav{position:absolute;top:calc(100% + 14px);left:0;min-width:220px;padding:14px;border-radius:14px;background:var(--white);box-shadow:0 18px 44px rgba(15,34,26,.2);display:grid;gap:4px}
-.mobile-nav nav a{padding:10px 12px;border-radius:8px;font-size:14px}
-.mobile-nav nav a:hover{background:var(--paper-2)}
+.mobile-nav nav{position:absolute;top:calc(100% + 14px);right:0;left:auto;z-index:50;width:min(280px,calc(100vw - 36px));padding:12px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:rgba(246,245,235,.88);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);box-shadow:0 18px 44px rgba(15,34,26,.22);display:none;grid-template-columns:1fr;gap:4px;color:var(--forest)}
+.mobile-nav[open] > nav{display:grid;animation:mobile-menu-in .24s var(--ease) both}
+@keyframes mobile-menu-in{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.mobile-nav nav a{display:block;padding:12px 14px;border-radius:10px;color:var(--forest);font-size:14px;font-weight:650;line-height:1.5;text-align:right}
+.mobile-nav nav a:hover,.mobile-nav nav a:focus-visible{background:rgba(201,125,83,.14)}
 .hero{position:relative;isolation:isolate;min-height:min(940px,100svh);min-height:max(820px,100svh);display:flex;align-items:flex-end;padding:190px var(--gutter) clamp(54px,8vh,96px);overflow:hidden;background:#263e35}
 .hero:after{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(10,25,21,.08) 0%,rgba(10,25,21,.08) 34%,rgba(10,25,21,.42) 66%,rgba(10,25,21,.76) 100%),linear-gradient(90deg,rgba(10,25,21,.22),transparent 72%);pointer-events:none}
 .hero-art{position:absolute;z-index:0;inset:0;overflow:hidden;background:linear-gradient(145deg,#8da6a0,#425e50 56%,#1b352b);perspective:none;isolation:isolate}
@@ -78,7 +80,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .azilal-word{position:absolute;z-index:3;top:clamp(120px,17vh,220px);left:0;width:100%;display:flex;justify-content:space-evenly;align-items:center;direction:ltr;white-space:nowrap;pointer-events:none;user-select:none;font-family:var(--display);font-size:clamp(190px,25vw,430px);font-weight:400;letter-spacing:.015em;line-height:.72;color:rgba(255,250,231,.08);-webkit-text-stroke:1.5px rgba(255,250,231,.68);text-shadow:0 12px 42px rgba(10,25,21,.24);transform:none!important;animation:none!important;mix-blend-mode:screen}
 .azilal-word span{display:block;flex:1 1 0;min-width:0;text-align:center;transform:scaleY(1.25);transform-origin:center}
 .azilal-word-front{display:none!important}
-.hero-panel{position:relative;z-index:4;width:min(760px,100%);padding:clamp(26px,4vw,48px);border:1px solid rgba(255,255,255,.32);border-radius:22px;background:rgba(242,240,231,.9);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:0 24px 70px rgba(9,25,19,.25)}
+.hero-panel{position:relative;z-index:4;width:min(760px,100%);padding:clamp(26px,4vw,48px);border:1px solid rgba(255,255,255,.38);border-radius:22px;background:rgba(242,240,231,.58);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 24px 70px rgba(9,25,19,.22)}
 .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--copper);font-size:12px;font-weight:700;letter-spacing:.025em}
 .eyebrow:before{content:"";display:block;width:25px;height:2px;background:var(--copper)}
 h1{max-width:18ch;margin:0 0 16px;color:var(--forest);font-family:var(--body);font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.35;letter-spacing:-.035em}
@@ -494,11 +496,19 @@ if (routeMotionReduced) {
 
 const navbar = document.querySelector('.topbar');
 let previousY = window.scrollY;
+const mobileMenu = navbar.querySelector('.mobile-nav');
 navbar.addEventListener('focusin', () => navbar.classList.remove('is-hidden'));
+mobileMenu?.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => mobileMenu.removeAttribute('open')));
+document.addEventListener('click', event => {
+  if (mobileMenu?.open && !mobileMenu.contains(event.target)) mobileMenu.removeAttribute('open');
+});
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
-  const hide = y > previousY && y > 80 && !navbar.contains(document.activeElement);
-  if (y !== previousY) navbar.classList.toggle('is-hidden', hide);
+  const menuOpen = Boolean(mobileMenu?.open);
+  const movingDown = y > previousY + 2;
+  const movingUp = y < previousY - 2;
+  if (menuOpen || y <= 80 || movingUp) navbar.classList.remove('is-hidden');
+  else if (movingDown && y > 80) navbar.classList.add('is-hidden');
   previousY = y;
 }, { passive: true });
 
