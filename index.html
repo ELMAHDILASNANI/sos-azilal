@@ -54,9 +54,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 .mobile-nav[open] summary span:first-child{transform:translateY(7px) rotate(45deg)}
 .mobile-nav[open] summary span:nth-child(2){opacity:0}
 .mobile-nav[open] summary span:last-child{transform:translateY(-7px) rotate(-45deg)}
-.mobile-nav nav{position:absolute;top:calc(100% + 14px);right:0;left:auto;z-index:50;width:min(280px,calc(100vw - 36px));padding:12px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:rgba(246,245,235,.88);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);box-shadow:0 18px 44px rgba(15,34,26,.22);display:none;grid-template-columns:1fr;gap:4px;color:var(--forest)}
+.mobile-nav nav{position:absolute;top:calc(100% + 14px);left:50%;right:auto;z-index:50;width:min(320px,calc(100vw - 36px));transform:translateX(-50%);padding:12px;border:1px solid rgba(255,255,255,.55);border-radius:16px;background:rgba(246,245,235,.88);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);box-shadow:0 18px 44px rgba(15,34,26,.22);display:none;grid-template-columns:1fr;gap:4px;color:var(--forest)}
 .mobile-nav[open] > nav{display:grid;animation:mobile-menu-in .24s var(--ease) both}
-@keyframes mobile-menu-in{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mobile-menu-in{from{opacity:0;transform:translate(-50%,-8px) scale(.98)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 .mobile-nav nav a{display:block;padding:12px 14px;border-radius:10px;color:var(--forest);font-size:14px;font-weight:650;line-height:1.5;text-align:right}
 .mobile-nav nav a:hover,.mobile-nav nav a:focus-visible{background:rgba(201,125,83,.14)}
 .hero{position:relative;isolation:isolate;min-height:min(940px,100svh);min-height:max(820px,100svh);display:flex;align-items:flex-end;padding:190px var(--gutter) clamp(54px,8vh,96px);overflow:hidden;background:#263e35}
@@ -80,7 +80,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .azilal-word{position:absolute;z-index:3;top:clamp(120px,17vh,220px);left:0;width:100%;display:flex;justify-content:space-evenly;align-items:center;direction:ltr;white-space:nowrap;pointer-events:none;user-select:none;font-family:var(--display);font-size:clamp(190px,25vw,430px);font-weight:400;letter-spacing:.015em;line-height:.72;color:rgba(255,250,231,.08);-webkit-text-stroke:1.5px rgba(255,250,231,.68);text-shadow:0 12px 42px rgba(10,25,21,.24);transform:none!important;animation:none!important;mix-blend-mode:screen}
 .azilal-word span{display:block;flex:1 1 0;min-width:0;text-align:center;transform:scaleY(1.25);transform-origin:center}
 .azilal-word-front{display:none!important}
-.hero-panel{position:relative;z-index:4;width:min(760px,100%);padding:clamp(26px,4vw,48px);border:1px solid rgba(255,255,255,.38);border-radius:22px;background:rgba(242,240,231,.58);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 24px 70px rgba(9,25,19,.22)}
+.hero-panel{position:relative;z-index:4;width:min(760px,100%);padding:clamp(26px,4vw,48px);border:1px solid rgba(255,255,255,.38);border-radius:22px;background:rgba(242,240,231,.22);backdrop-filter:blur(2px) saturate(145%);-webkit-backdrop-filter:blur(2px) saturate(145%);box-shadow:0 24px 70px rgba(9,25,19,.22)}
+.hero-panel .eyebrow{color:#fff}.hero-panel .eyebrow:before{background:#fff}.hero-panel h1{color:#fff}.hero-panel .hero-copy{color:rgba(255,255,255,.94)}
 .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--copper);font-size:12px;font-weight:700;letter-spacing:.025em}
 .eyebrow:before{content:"";display:block;width:25px;height:2px;background:var(--copper)}
 h1{max-width:18ch;margin:0 0 16px;color:var(--forest);font-family:var(--body);font-size:clamp(30px,4vw,48px);font-weight:700;line-height:1.35;letter-spacing:-.035em}
@@ -152,6 +153,7 @@ footer p{margin:0}
 .motion-ready [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease);transition-delay:var(--reveal-delay,0ms)}
 .motion-ready [data-reveal].is-visible{opacity:1;transform:translateY(0)}
 .motion-ready .topbar{animation:nav-enter .55s var(--ease) both}
+.motion-ready .topbar.is-hidden{transform:translateY(calc(-100% - 24px));opacity:0;pointer-events:none;animation:none}
 @keyframes nav-enter{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:1000px){.topbar nav{gap:15px;font-size:12px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){
