@@ -308,6 +308,41 @@ footer p:last-child{max-width:420px;margin:0 0 4px auto;color:rgba(255,255,255,.
  [data-reveal],.hero-panel[data-reveal]{opacity:1;transform:none;transition:none}
 }
 
+
+/* Hero content simplification + AZILAL wordmark motion */
+.hero{padding-bottom:clamp(70px,10vh,118px)}
+.hero-panel{width:min(690px,72%);padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero-panel:before{display:none}
+.hero-panel .eyebrow{margin-bottom:18px;font-size:10px;letter-spacing:.2em}
+.hero-panel h1{max-width:13ch;margin:0 0 26px;font-size:clamp(38px,5.3vw,72px);line-height:1.16;text-wrap:balance}
+.hero-actions{gap:10px;margin-top:0}
+.primary-link,.secondary-link{min-height:44px;padding:0 19px;font-size:10px}
+.azilal-word{animation:azilal-word-float 7s ease-in-out infinite alternate!important}
+.azilal-word span{animation:azilal-letter-glow 5.8s ease-in-out infinite;animation-delay:calc(var(--letter,0)*.24s)}
+@keyframes azilal-word-float{from{opacity:.72}to{opacity:1}}
+@keyframes azilal-letter-glow{0%,100%{opacity:.76;filter:drop-shadow(0 0 0 rgba(255,245,220,0))}50%{opacity:1;filter:drop-shadow(0 0 5px rgba(255,245,220,.34))}}
+.how .section-intro>p:last-child{max-width:660px}
+@media(max-width:900px){
+ .hero-panel{width:min(680px,86%)}
+ .hero-panel h1{max-width:14ch;font-size:clamp(36px,6.2vw,58px)}
+}
+@media(max-width:640px){
+ .hero{padding-bottom:62px}
+ .hero-panel{width:100%;padding:0}
+ .hero-panel .eyebrow{margin-bottom:13px;font-size:9px}
+ .hero-panel h1{max-width:12ch;margin-bottom:20px;font-size:clamp(34px,8.5vw,44px);line-height:1.2}
+ .hero-actions{display:flex;flex-wrap:wrap;gap:8px}
+ .primary-link,.secondary-link{width:auto;min-height:42px;padding-inline:14px;font-size:10px}
+}
+@media(max-width:390px){
+ .hero-panel h1{font-size:33px}
+ .hero-actions{display:grid;grid-template-columns:1fr}
+ .primary-link,.secondary-link{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .azilal-word,.azilal-word span{animation:none!important}
+}
+
 </style>
 <header class="topbar" id="header">
   <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال"><span class="brand-mark">SOS</span><span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span></a>
@@ -398,12 +433,11 @@ footer p:last-child{max-width:420px;margin:0 0 4px auto;color:rgba(255,255,255,.
       </div>
     </div>
     <div class="hero-panel">
-      <span class="eyebrow">عونة الطريق • الأطلس الكبير • أزيلال</span>
-      <h1>طاحت بيك البيكالا فجبال أزيلال؟ مشروع عونة الطريق كيهذف يسهّل عليك طلب المساعدة</h1>
-      <p class="hero-copy">الفكرة هي ربط صاحب الدراجة بالميكانيكي عبر طلب مساعدة ومشاركة الموقع والتواصل المباشر. هاد الصفحة تعريفية فقط، وما كتستقبلش طلبات النجدة حاليا.</p>
+      <span class="eyebrow">الأطلس الكبير • أزيلال</span>
+      <h1>عونة الطريق، المساعدة أقرب ليك فجبال أزيلال.</h1>
       <div class="hero-actions">
-        <a class="primary-link" href="#how">اكتشف كيفاش غادي تخدم الخدمة</a>
-        <a class="secondary-link" href="#download">شوف حالة التطبيق</a>
+        <a class="primary-link" href="#how">كيفاش كتخدم؟</a>
+        <a class="secondary-link" href="#download">حالة التطبيق</a>
       </div>
     </div>
     <span class="azilal-word-front" aria-hidden="true"><span>A</span><span>Z</span><span>I</span><span>L</span><span>A</span><span>L</span></span>
@@ -493,7 +527,7 @@ footer p:last-child{max-width:420px;margin:0 0 4px auto;color:rgba(255,255,255,.
     <div class="section-intro">
       <p class="eyebrow">3 خطوات</p>
       <h2>كيفاش غادي تخدم الخدمة؟</h2>
-      <p>هاد المراحل كتشرح التصور المستقبلي. طلب المساعدة الحقيقي مازال ما متاحش.</p>
+      <p>المشروع كيهذف يربط صاحب الدراجة بالميكانيكي عبر طلب المساعدة ومشاركة الموقع والتواصل المباشر. هاد الصفحة تعريفية فقط، وطلب النجدة الحقيقي مازال ما متاحش.</p>
     </div>
     <div class="steps">
       <article class="step-card"><h3>1. إرسال طلب المساعدة</h3><p>من المفترض أن يرسل الزبون طلبا مع موقعه بعد الموافقة على مشاركة الموقع.</p></article>
