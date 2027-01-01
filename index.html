@@ -343,6 +343,42 @@ footer p:last-child{max-width:420px;margin:0 0 4px auto;color:rgba(255,255,255,.
  .azilal-word,.azilal-word span{animation:none!important}
 }
 
+
+/* Final hero alignment, clear AZILAL motion, and lightweight navbar glass */
+.hero-panel{width:min(690px,72%);margin:0 0 0 auto;direction:rtl;text-align:right}
+.hero-panel .eyebrow{direction:rtl;justify-content:flex-start;text-align:right;margin-inline-start:auto}
+.hero-panel h1{margin-inline-start:auto;margin-inline-end:0;text-align:right}
+.hero-actions{direction:rtl;justify-content:flex-start}
+.azilal-word{
+ color:rgba(255,250,231,.18)!important;
+ -webkit-text-stroke:1.8px rgba(255,250,231,.98)!important;
+ text-shadow:0 0 12px rgba(255,246,220,.32),0 8px 30px rgba(10,25,21,.3)!important;
+ opacity:1!important;
+}
+.azilal-word span{
+ opacity:1;
+ animation:azilal-visible-pulse 3.1s ease-in-out infinite!important;
+ animation-delay:calc(var(--letter,0)*.32s)!important;
+}
+@keyframes azilal-visible-pulse{
+ 0%,100%{opacity:.62;filter:drop-shadow(0 0 0 rgba(255,244,211,0))}
+ 50%{opacity:1;filter:drop-shadow(0 0 11px rgba(255,244,211,.82))}
+}
+.topbar{backdrop-filter:blur(2px) saturate(125%)!important;-webkit-backdrop-filter:blur(2px) saturate(125%)!important}
+@media(max-width:900px){
+ .hero-panel{width:min(680px,86%);margin:0 0 0 auto}
+ .hero-panel h1{text-align:right}
+}
+@media(max-width:640px){
+ .hero-panel{width:100%;margin:0}
+ .hero-panel .eyebrow{justify-content:flex-start}
+ .hero-panel h1{text-align:right}
+ .hero-actions{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ .azilal-word span{animation:none!important;opacity:1!important;filter:none!important}
+}
+
 </style>
 <header class="topbar" id="header">
   <a class="brand" href="#hero" aria-label="عونة الطريق — أزيلال"><span class="brand-mark">SOS</span><span class="brand-name">عونة الطريق — أزيلال<small>الأطلس الكبير</small></span></a>
@@ -370,67 +406,6 @@ footer p:last-child{max-width:420px;margin:0 0 4px auto;color:rgba(255,255,255,.
         <img src="bg/Azilal Valley at Golden Hour computer mode.png" alt="" fetchpriority="high" onerror="this.style.display='none'">
       </picture>
 
-      <svg class="hero-animated-landscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <radialGradient id="atlasSun"><stop offset="0" stop-color="#fff1c9" stop-opacity=".95"/><stop offset=".42" stop-color="#ffdba0" stop-opacity=".42"/><stop offset="1" stop-color="#ffdba0" stop-opacity="0"/></radialGradient>
-          <linearGradient id="atlasRidgeFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c5c9b4" stop-opacity=".34"/><stop offset="1" stop-color="#68775e" stop-opacity=".56"/></linearGradient>
-          <linearGradient id="atlasRidgeNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e6248" stop-opacity=".52"/><stop offset="1" stop-color="#1c3024" stop-opacity=".7"/></linearGradient>
-          <path id="hero-road-path" d="M-100 850 C170 710 350 800 560 720 S900 670 1030 590 S1290 540 1710 430"/>
-        </defs>
-        <g class="sun-halo"><circle cx="1230" cy="190" r="190" fill="url(#atlasSun)"/><circle cx="1230" cy="190" r="63" fill="#ffe8b5" opacity=".74"/></g>
-        <g class="cloud" opacity=".55" fill="#fff5df"><path d="M0 180q8-34 48-28 24-42 70-14 42-13 55 26 39-4 49 23H0Z"/></g>
-        <g class="cloud slow" opacity=".38" fill="#fff5df"><path d="M0 285q8-26 40-22 20-32 58-11 34-10 46 20 30-3 39 18H0Z"/></g>
-        <g fill="none" stroke="#283d34" stroke-width="3" stroke-linecap="round">
-          <g transform="translate(250 220)"><path class="bird-wing" d="M-22 0q11-14 22 0q11-14 22 0"/></g>
-          <g transform="translate(320 180) scale(.7)"><path class="bird-wing" d="M-22 0q11-14 22 0q11-14 22 0"/></g>
-          <g transform="translate(385 235) scale(.55)"><path class="bird-wing" d="M-22 0q11-14 22 0q11-14 22 0"/></g>
-        </g>
-        <path d="M0 570 150 450 250 500 410 340 535 465 680 355 820 480 980 325 1120 450 1270 330 1450 470 1600 390V900H0Z" fill="url(#atlasRidgeFar)"/>
-        <path d="m390 358 20-18 24 22-22-8-12 13Zm570-15 20-18 24 22-22-8-12 13Zm310 2 18-15 22 18-20-6-11 11Z" fill="#fff0d4" opacity=".7"/>
-        <path d="M0 680 160 555 300 635 470 505 620 640 790 535 950 665 1110 515 1270 645 1450 540 1600 650V900H0Z" fill="url(#atlasRidgeNear)"/>
-        <path class="ridge-line" d="M-40 610Q180 500 350 590T720 550T1080 545T1640 490"/>
-        <path class="ridge-line" d="M-40 675Q180 565 350 655T720 615T1080 610T1640 555"/>
-        <path class="ridge-line" d="M-40 740Q180 630 350 720T720 680T1080 675T1640 620"/>
-        <path class="hero-road-edge" d="M-100 850 C170 710 350 800 560 720 S900 670 1030 590 S1290 540 1710 430"/>
-        <path class="hero-road" d="M-100 850 C170 710 350 800 560 720 S900 670 1030 590 S1290 540 1710 430"/>
-        <path class="hero-road-dash" d="M-100 850 C170 710 350 800 560 720 S900 670 1030 590 S1290 540 1710 430"/>
-        <g transform="translate(370 785)" stroke="#1c3024" stroke-width="6" stroke-linecap="round" fill="none">
-          <circle class="bike-wheel" cx="-34" cy="0" r="21"/><circle class="bike-wheel" cx="35" cy="0" r="21"/>
-          <path d="M-34 0-10-38 12 0H-34L-10-38 35 0 12 0M-10-38l-4-18h-17M12 0l20-38"/>
-          <g class="rider-body"><circle cx="-7" cy="-76" r="12" fill="#1c3024"/><path d="M-7-63-19-37 5-25 14-47M-18-38l-19-18M-18-38l10 29M5-25l20 25" /></g>
-        </g>
-        <g class="assist-van">
-          <animateMotion dur="15s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.82;1" calcMode="linear"><mpath href="#hero-road-path"/></animateMotion>
-          <g transform="translate(0 -17)">
-            <rect x="-38" y="-18" width="49" height="28" rx="3" fill="#c97d53" stroke="#1c3024" stroke-width="3"/>
-            <path d="M11-12h19l13 13v9H11Z" fill="#253d30" stroke="#1c3024" stroke-width="3"/>
-            <path d="M15-8h12l9 9H15Z" fill="#e9e8df"/>
-            <circle cx="-23" cy="13" r="9" fill="#1c3024"/><circle cx="27" cy="13" r="9" fill="#1c3024"/>
-            <circle cx="-23" cy="13" r="3" fill="#e9e8df"/><circle cx="27" cy="13" r="3" fill="#e9e8df"/>
-            <circle cx="-11" cy="-23" r="4" fill="#f4c76e"><animate attributeName="opacity" values="1;.25;1" dur=".7s" repeatCount="indefinite"/></circle>
-          </g>
-        </g>
-      </svg>
-      <div class="hero-motion-layer" aria-hidden="true">
-        <span class="hero-sun-glow"></span>
-        <span class="hero-mist hero-mist-one"></span>
-        <span class="hero-mist hero-mist-two"></span>
-        <svg class="mountain-motion-lines" viewBox="0 0 1600 900" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="ridgeGlow" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#f7e7c8" stop-opacity="0"/>
-              <stop offset=".48" stop-color="#fff4d8" stop-opacity=".85"/>
-              <stop offset="1" stop-color="#d9f0e7" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path class="ridge-trace ridge-trace-back" d="M-80 555 C120 470 180 360 340 420 S560 535 720 390 S930 280 1080 390 S1320 505 1680 300"/>
-          <path class="ridge-trace ridge-trace-mid" d="M-80 650 C130 560 240 480 390 520 S620 610 790 480 S1020 385 1160 490 S1400 590 1680 410"/>
-          <path class="ridge-trace ridge-trace-front" d="M-80 760 C150 650 280 620 440 665 S690 730 860 625 S1120 520 1280 635 S1480 690 1680 560"/>
-          <path class="ridge-highlight" d="M-80 555 C120 470 180 360 340 420 S560 535 720 390 S930 280 1080 390 S1320 505 1680 300"/>
-        </svg>
-        <span class="hero-light-sweep"></span>
-        <span class="hero-particles"></span>
-      </div>
     </div>
     <div class="hero-panel">
       <span class="eyebrow">الأطلس الكبير • أزيلال</span>
@@ -680,47 +655,6 @@ document.addEventListener('visibilitychange', () => {
     routeFrame = requestAnimationFrame(animateRoute);
   }
 });
-
-const heroArt = document.querySelector('.hero-art');
-const picture = heroArt?.querySelector('picture');
-const azilalWord = heroArt?.querySelector('.azilal-word');
-const heroMotionLayer = heroArt?.querySelector('.hero-motion-layer');
-if (picture && azilalWord && heroMotionLayer && !reducedMotion) {
-  const hero = document.querySelector('.hero');
-  let pointerX = 0, pointerY = 0, scrollProgress = 0, frame = 0;
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const paintHeroMotion = () => {
-    frame = 0;
-    picture.style.setProperty('--parallax-x', `${pointerX * .28}px`);
-    picture.style.setProperty('--parallax-y', `${pointerY * .2 + scrollProgress * 22}px`);
-    azilalWord.style.setProperty('--word-x', `${pointerX * -1.05}px`);
-    azilalWord.style.setProperty('--word-y', `${pointerY * -.6 - scrollProgress * 48}px`);
-    azilalWord.style.setProperty('--word-scale', String(1 + Math.min(scrollProgress * .045, .045)));
-    heroMotionLayer.style.setProperty('--motion-x', `${pointerX * .14}px`);
-    heroMotionLayer.style.setProperty('--motion-y', `${pointerY * .12 - scrollProgress * 10}px`);
-  };
-  const scheduleHeroMotion = () => { if (!frame) frame = requestAnimationFrame(paintHeroMotion); };
-  if (finePointer) {
-    hero.addEventListener('pointermove', e => {
-      const b = heroArt.getBoundingClientRect();
-      pointerX = ((e.clientX - b.left) / Math.max(b.width, 1) - .5) * -24;
-      pointerY = ((e.clientY - b.top) / Math.max(b.height, 1) - .5) * -18;
-      scheduleHeroMotion();
-    }, { passive: true });
-    hero.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; scheduleHeroMotion(); }, { passive: true });
-  }
-  let scrollTicking = false;
-  window.addEventListener('scroll', () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(() => {
-      const rect = hero.getBoundingClientRect();
-      scrollProgress = Math.max(0, Math.min(1, -rect.top / Math.max(rect.height, 1)));
-      scheduleHeroMotion();
-      scrollTicking = false;
-    });
-  }, { passive: true });
-}
 
 if (!reducedMotion && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll(
